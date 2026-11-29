@@ -23,6 +23,8 @@ related:
 
 ## 2026-11-29
 
+- Simplified the invalid email popup to “Please enter a valid email address.” Verified the wording at desktop and mobile widths and that correcting the address clears the error. The full local check passed.
+
 - Required a dot in the email domain on the contact form. Chrome blocked `asdf@asdf` and `first.last@example` before submission and allowed `visitor@example.org` through to the mocked Worker. The full local check passed.
 
 - Removed the contact form’s spam-check messages. The Send button still requires a current Turnstile token. Verified email validation feedback at 390 px and 1440 px with mocked services. Seven Worker tests, Astro diagnostics, fixtures, the production build and all 40 project browser tests passed.

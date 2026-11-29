@@ -9,6 +9,13 @@ let token = '';
 let widgetId;
 let sending = false;
 
+email.addEventListener('invalid', () => {
+	if (email.validity.typeMismatch || email.validity.patternMismatch) {
+		email.setCustomValidity('Please enter a valid email address.');
+	}
+});
+email.addEventListener('input', () => email.setCustomValidity(''));
+
 function clearCheck() {
 	token = '';
 	button.disabled = true;

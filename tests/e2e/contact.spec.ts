@@ -76,14 +76,15 @@ test('preserves a failed message, gets a new token, and clears an accepted messa
 	const email = page.getByLabel('Your email');
 	await page.getByLabel('Message', { exact: true }).fill('Hello');
 	const send = page.getByRole('button', { name: 'Send message' });
-	for (const address of ['asdf@asdf', 'first.last@example']) {
+	for (const address of ['asdf@asdf', 'first.last@example', 'missing-at-sign']) {
 		await email.fill(address);
 		await send.click();
 		await expect(email).toBeFocused();
-		expect(await email.evaluate((field: HTMLInputElement) => field.validity.patternMismatch)).toBe(true);
+		await expect(email).toHaveJSProperty('validationMessage', 'Please enter a valid email address.');
 		expect(submissions).toBe(0);
 	}
 	await email.fill('visitor@example.org');
+	await expect(email).toHaveJSProperty('validationMessage', '');
 	await send.click();
 	await expect(page.locator('#send-status[role="status"]')).toHaveText('Please try again.');
 	await expect(page.getByLabel('Message', { exact: true })).toHaveValue('Hello');
