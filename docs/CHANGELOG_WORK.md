@@ -23,6 +23,8 @@ related:
 
 ## 2026-11-29
 
+- Removed the contact form’s spam-check messages. The Send button still requires a current Turnstile token. Verified email validation feedback at 390 px and 1440 px with mocked services. Seven Worker tests, Astro diagnostics, fixtures, the production build and all 40 project browser tests passed.
+
 - Reviewed the three unique commits on the former accessibility branch. Ported the required-field notice and spam-check feedback to the current contact page. The Send button exposes the current check and submission feedback as its accessible description. Verified unavailable, expired, recovered, retry and accepted states with mocked services.
 - Added checks for one main landmark per published page and intrinsic dimensions on the portrait. At 390 px and 1440 px, inspected the unavailable contact form and verified keyboard focus and visible Project action text. The full local check passed seven Worker tests, Astro diagnostics, fixtures, the build and 40 browser tests in 26.31 s. Playwright took 16.5 s. Its slowest cases were the three 404 routes (2.9 s) and keyboard/overflow coverage at both viewport widths (2.5 s).
 

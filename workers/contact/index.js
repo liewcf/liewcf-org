@@ -47,7 +47,7 @@ export default {
 			return json({ error: 'Enter a message of up to 5,000 characters.' }, 400);
 		}
 		if (typeof token !== 'string' || !token || token.length > 2048) {
-			return json({ error: 'Complete the spam check and try again.' }, 400);
+			return json({ error: 'Please try again.' }, 400);
 		}
 		try {
 			const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
@@ -58,7 +58,7 @@ export default {
 			if (!response.ok) return json({ error: unavailable }, 503);
 			const check = await response.json();
 			if (check.success !== true || check.hostname !== 'liewcf.org' || check.action !== 'contact') {
-				return json({ error: 'Complete a new spam check and try again.' }, 403);
+				return json({ error: 'Please try again.' }, 403);
 			}
 			const sent = await env.EMAIL.send({
 				from: 'contact@liewcf.org',

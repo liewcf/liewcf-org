@@ -1,7 +1,6 @@
 const form = document.querySelector('#contact-form');
 const button = form.querySelector('button');
 const statusLine = form.querySelector('#send-status');
-const checkStatus = form.querySelector('#check-status');
 const confirmation = document.querySelector('#contact-confirmation');
 const email = form.elements.email;
 const message = form.elements.message;
@@ -10,14 +9,17 @@ let token = '';
 let widgetId;
 let sending = false;
 
-function clearCheck(feedback) {
+function clearCheck() {
 	token = '';
 	button.disabled = true;
-	checkStatus.textContent = feedback;
+}
+
+function showUnavailable() {
+	clearCheck();
+	statusLine.textContent = unavailable;
 }
 
 async function loadCheck() {
-	checkStatus.textContent = 'Loading the spam check…';
 	try {
 		const config = await fetch(form.action, { signal: AbortSignal.timeout(10000) });
 		if (!config.ok) throw new Error();
@@ -30,7 +32,6 @@ async function loadCheck() {
 			script.onerror = reject;
 			document.head.append(script);
 		});
-		checkStatus.textContent = 'Complete the spam check to send your message.';
 		widgetId = window.turnstile.render('#contact-check', {
 			sitekey: siteKey,
 			action: 'contact',
@@ -38,17 +39,13 @@ async function loadCheck() {
 			callback(value) {
 				token = value;
 				button.disabled = sending;
-				checkStatus.textContent = 'Spam check complete.';
+				if (statusLine.textContent === unavailable) statusLine.textContent = '';
 			},
-			'expired-callback'() {
-				clearCheck('The spam check expired. Please complete it again.');
-			},
-			'error-callback'() {
-				clearCheck('The spam check could not finish. You can also use the email link above.');
-			},
+			'expired-callback': clearCheck,
+			'error-callback': showUnavailable,
 		});
 	} catch {
-		clearCheck(unavailable);
+		showUnavailable();
 	}
 }
 
@@ -80,12 +77,12 @@ form.addEventListener('submit', async (event) => {
 	} finally {
 		sending = false;
 		email.readOnly = message.readOnly = false;
-		clearCheck(form.hidden ? '' : 'Complete the new spam check to try again.');
+		clearCheck();
 		if (!form.hidden) {
 			try {
 				window.turnstile.reset(widgetId);
 			} catch {
-				clearCheck(unavailable);
+				showUnavailable();
 			}
 		}
 	}

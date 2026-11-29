@@ -24,30 +24,31 @@ test('explains an unavailable verification widget', async ({ page }) => {
 	expect(errors).toEqual([]);
 });
 
-test('announces verification expiry and recovery', async ({ page }) => {
+test('requires a current verification token without showing spam-check messages', async ({ page }) => {
 	await page.route('**/api/contact', (route) => route.fulfill({ json: { siteKey: 'fixture' } }));
 	await page.route('https://challenges.cloudflare.com/**', (route) => route.fulfill({
 		contentType: 'application/javascript',
 		body: `window.turnstile = { render(selector, options) {
 			window.addEventListener('test-verified', () => options.callback('token'));
 			window.addEventListener('test-expired', options['expired-callback']);
+			document.querySelector(selector).dataset.ready = 'true';
 			return 'fixture';
 		} };`,
 	}));
 	await page.goto('/contact/');
-	const check = page.locator('#check-status[role="status"]');
+	await expect(page.locator('#contact-check')).toHaveAttribute('data-ready', 'true');
 	const send = page.getByRole('button', { name: 'Send message' });
 	await expect(send).toBeDisabled();
-	await expect(check).toHaveText('Complete the spam check to send your message.');
+	await expect(page.getByText(/spam check/i)).toHaveCount(0);
 	for (const event of ['test-verified', 'test-expired', 'test-verified']) {
 		await page.evaluate((name) => window.dispatchEvent(new Event(name)), event);
 		if (event === 'test-expired') {
 			await expect(send).toBeDisabled();
-			await expect(send).toHaveAccessibleDescription(/expired/i);
 		} else {
 			await expect(send).toBeEnabled();
-			await expect(check).toContainText(/complete/i);
 		}
+		await expect(page.getByText(/spam check/i)).toHaveCount(0);
+		await expect(send).toHaveAccessibleDescription('');
 	}
 });
 
