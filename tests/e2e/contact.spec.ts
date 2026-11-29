@@ -73,9 +73,17 @@ test('preserves a failed message, gets a new token, and clears an accepted messa
 			: { json: { accepted: true } });
 	});
 	await page.goto('/contact/');
-	await page.getByLabel('Your email').fill('visitor@example.org');
+	const email = page.getByLabel('Your email');
 	await page.getByLabel('Message', { exact: true }).fill('Hello');
 	const send = page.getByRole('button', { name: 'Send message' });
+	for (const address of ['asdf@asdf', 'first.last@example']) {
+		await email.fill(address);
+		await send.click();
+		await expect(email).toBeFocused();
+		expect(await email.evaluate((field: HTMLInputElement) => field.validity.patternMismatch)).toBe(true);
+		expect(submissions).toBe(0);
+	}
+	await email.fill('visitor@example.org');
 	await send.click();
 	await expect(page.locator('#send-status[role="status"]')).toHaveText('Please try again.');
 	await expect(page.getByLabel('Message', { exact: true })).toHaveValue('Hello');

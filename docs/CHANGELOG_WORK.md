@@ -23,6 +23,8 @@ related:
 
 ## 2026-11-29
 
+- Required a dot in the email domain on the contact form. Chrome blocked `asdf@asdf` and `first.last@example` before submission and allowed `visitor@example.org` through to the mocked Worker. The full local check passed.
+
 - Removed the contact form’s spam-check messages. The Send button still requires a current Turnstile token. Verified email validation feedback at 390 px and 1440 px with mocked services. Seven Worker tests, Astro diagnostics, fixtures, the production build and all 40 project browser tests passed.
 
 - Reviewed the three unique commits on the former accessibility branch. Ported the required-field notice and spam-check feedback to the current contact page. The Send button exposes the current check and submission feedback as its accessible description. Verified unavailable, expired, recovered, retry and accepted states with mocked services.
