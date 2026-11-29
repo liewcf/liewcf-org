@@ -14,6 +14,7 @@ export async function checkPublishedPages(page: Page, request: APIRequestContext
 			const nav = doc.querySelector('nav[aria-label="Primary navigation"]');
 			const meta = (key: string) => doc.querySelector<HTMLMetaElement>(`meta[name="${key}"],meta[property="${key}"]`)?.content ?? '';
 			return {
+				mainCount: doc.querySelectorAll('main').length,
 				title: doc.title,
 				canonical: doc.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? '',
 				meta: Object.fromEntries(['description', 'og:title', 'og:description', 'og:url', 'twitter:title', 'twitter:description']
@@ -29,6 +30,7 @@ export async function checkPublishedPages(page: Page, request: APIRequestContext
 			};
 		}, html);
 		expect(data.title, path).toBe(title);
+		expect(data.mainCount, path).toBe(1);
 		expect(data.canonical, path).toBe(url.href);
 		expect(data.meta['og:url'], path).toBe(url.href);
 		expect(data.structured, path).toBe(path === '/' ? 1 : 0);

@@ -5,8 +5,50 @@ test('contact offers direct email when the Worker is unavailable', async ({ page
 	await page.goto('/contact/');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Get in touch');
 	await expect(page.getByRole('link', { name: 'liewcf@gmail.com' })).toHaveAttribute('href', 'mailto:liewcf@gmail.com');
-	await expect(page.getByRole('status')).toContainText('form is unavailable');
+	await expect(page.getByRole('button', { name: 'Send message' })).toHaveAccessibleDescription(/form is unavailable/i);
 	await expect(page.getByRole('button', { name: 'Send message' })).toBeDisabled();
+});
+
+test('explains an unavailable verification widget', async ({ page }) => {
+	const errors: string[] = [];
+	page.on('pageerror', (error) => errors.push(error.message));
+	await page.route('**/api/contact', (route) => route.fulfill({ json: { siteKey: 'fixture' } }));
+	await page.route('https://challenges.cloudflare.com/**', (route) => route.fulfill({
+		contentType: 'application/javascript', body: '/* Widget API unavailable */',
+	}));
+	await page.goto('/contact/');
+	const send = page.getByRole('button', { name: 'Send message' });
+	await expect(send).toBeDisabled();
+	await expect(send).toHaveAccessibleDescription(/unavailable.*email/i);
+	await expect(page.getByText('Both fields are required.')).toBeVisible();
+	expect(errors).toEqual([]);
+});
+
+test('announces verification expiry and recovery', async ({ page }) => {
+	await page.route('**/api/contact', (route) => route.fulfill({ json: { siteKey: 'fixture' } }));
+	await page.route('https://challenges.cloudflare.com/**', (route) => route.fulfill({
+		contentType: 'application/javascript',
+		body: `window.turnstile = { render(selector, options) {
+			window.addEventListener('test-verified', () => options.callback('token'));
+			window.addEventListener('test-expired', options['expired-callback']);
+			return 'fixture';
+		} };`,
+	}));
+	await page.goto('/contact/');
+	const check = page.locator('#check-status[role="status"]');
+	const send = page.getByRole('button', { name: 'Send message' });
+	await expect(send).toBeDisabled();
+	await expect(check).toHaveText('Complete the spam check to send your message.');
+	for (const event of ['test-verified', 'test-expired', 'test-verified']) {
+		await page.evaluate((name) => window.dispatchEvent(new Event(name)), event);
+		if (event === 'test-expired') {
+			await expect(send).toBeDisabled();
+			await expect(send).toHaveAccessibleDescription(/expired/i);
+		} else {
+			await expect(send).toBeEnabled();
+			await expect(check).toContainText(/complete/i);
+		}
+	}
 });
 
 test('preserves a failed message, gets a new token, and clears an accepted message', async ({ page }) => {
@@ -34,7 +76,7 @@ test('preserves a failed message, gets a new token, and clears an accepted messa
 	await page.getByLabel('Message', { exact: true }).fill('Hello');
 	const send = page.getByRole('button', { name: 'Send message' });
 	await send.click();
-	await expect(page.getByRole('status')).toHaveText('Please try again.');
+	await expect(page.locator('#send-status[role="status"]')).toHaveText('Please try again.');
 	await expect(page.getByLabel('Message', { exact: true })).toHaveValue('Hello');
 	await send.click();
 	await expect(page.getByRole('heading', { name: 'Thanks for getting in touch!' })).toBeFocused();

@@ -614,6 +614,8 @@ test('static profile page loads with key content and links', async ({ page }) =>
 	await expect(page.getByRole('heading', { name: "Hello, I'm Liew CheonFong" })).toBeVisible();
 	const portrait = page.getByRole('img', { name: 'Portrait of Liew CheonFong' });
 	await expect(portrait).toBeVisible();
+	await expect(portrait).toHaveAttribute('width', /^[1-9]\d*$/);
+	await expect(portrait).toHaveAttribute('height', /^[1-9]\d*$/);
 	await expect(portrait).toHaveAttribute('fetchpriority', 'high');
 	await expect(portrait).toHaveAttribute('decoding', 'async');
 	await expect(page.locator('source[type="image/avif"]')).toHaveAttribute('srcset', '/assets/liewcf-profile.avif');
