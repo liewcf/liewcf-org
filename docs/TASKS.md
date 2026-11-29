@@ -4,7 +4,7 @@ description: Current tasks, blockers, verification state, and recommended next a
 doc_type: task_state
 status: active
 created: 2026-07-19
-updated: 2026-11-26
+updated: 2026-11-29
 tags:
   - project-memory
   - tasks
@@ -19,6 +19,11 @@ related:
 ---
 
 # Tasks
+
+## Local release check and regression coverage
+
+- The 10× full-check speedup and 50% reduction in hand-written source and tests remain open. The measured baseline, revised timings and source counts are in the work changelog.
+- The historical coverage map records proofs, counterexamples, finite checks and gaps for retired or externally hosted behavior. See `docs/regression-properties.md`.
 
 ## Contact form rollout
 

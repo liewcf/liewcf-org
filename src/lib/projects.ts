@@ -2,15 +2,10 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Project = CollectionEntry<'projects'>;
 
-export function getRepositoryName(repositoryUrl: string): string {
-	const pathname = new URL(repositoryUrl).pathname.replace(/\/$/, '');
-	return pathname.slice(pathname.lastIndexOf('/') + 1);
-}
-
 export function getProjectSlug(project: Project): string {
 	if (!project.data.repositoryUrl) return project.id;
 
-	const repositoryName = getRepositoryName(project.data.repositoryUrl);
+	const repositoryName = new URL(project.data.repositoryUrl).pathname.split('/').at(-1);
 
 	if (project.id !== repositoryName) {
 		throw new Error(
@@ -18,22 +13,23 @@ export function getProjectSlug(project: Project): string {
 		);
 	}
 
-	return repositoryName;
+	return project.id;
 }
 
 export function sortProjects(projects: Project[]): Project[] {
 	return [...projects].sort((left, right) => {
-		const leftOrder = left.data.featuredOrder ?? Number.MAX_SAFE_INTEGER;
-		const rightOrder = right.data.featuredOrder ?? Number.MAX_SAFE_INTEGER;
+		const leftOrder = left.data.featuredOrder ?? Infinity;
+		const rightOrder = right.data.featuredOrder ?? Infinity;
 
 		return leftOrder - rightOrder || left.data.title.localeCompare(right.data.title);
 	});
 }
 
-function validateFeaturedOrder(projects: Project[]): void {
+export function selectFeaturedProjects(projects: Project[]): Project[] {
+	const featured = projects.filter((project) => project.data.featured);
 	const usedOrders = new Set<number>();
 
-	for (const project of projects) {
+	for (const project of featured) {
 		const order = project.data.featuredOrder;
 
 		if (order === undefined || usedOrders.has(order)) {
@@ -42,11 +38,12 @@ function validateFeaturedOrder(projects: Project[]): void {
 
 		usedOrders.add(order);
 	}
+	return featured;
 }
 
-export async function getVisibleProjects(): Promise<Project[]> {
+export async function getVisibleProjects(publishedOnly = import.meta.env.PROD): Promise<Project[]> {
 	const projects = await getCollection('projects');
-	const visibleProjects = import.meta.env.PROD
+	const visibleProjects = publishedOnly
 		? projects.filter((project) => !project.data.draft)
 		: projects;
 
@@ -54,16 +51,11 @@ export async function getVisibleProjects(): Promise<Project[]> {
 }
 
 export async function getPublishedProjects(): Promise<Project[]> {
-	const projects = await getCollection('projects');
-	return sortProjects(projects.filter((project) => !project.data.draft));
+	return getVisibleProjects(true);
 }
 
 export async function getPublishedFeaturedProjects(): Promise<Project[]> {
-	const projects = await getPublishedProjects();
-	const featuredProjects = projects.filter((project) => project.data.featured);
-
-	validateFeaturedOrder(featuredProjects);
-	return sortProjects(featuredProjects);
+	return selectFeaturedProjects(await getPublishedProjects());
 }
 
 export function getProjectCategories(projects: Project[]): string[] {

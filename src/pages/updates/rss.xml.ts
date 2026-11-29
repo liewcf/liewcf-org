@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getProjectSlug } from '../../lib/projects';
-import { getUpdateProject, getUpdateSlug, getVisibleUpdates } from '../../lib/updates';
+import { getUpdateProject, getVisibleUpdates } from '../../lib/updates';
 
 const siteUrl = 'https://liewcf.org';
 
@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
 	const updates = await getVisibleUpdates();
 	const items = await Promise.all(updates.map(async (update) => {
 		const project = await getUpdateProject(update);
-		const updateUrl = `${siteUrl}/updates/${getUpdateSlug(update)}/`;
+		const updateUrl = `${siteUrl}/updates/${update.id}/`;
 		const projectUrl = `${siteUrl}/projects/${getProjectSlug(project)}/`;
 
 		return `    <item>

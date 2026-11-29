@@ -4,7 +4,7 @@ description: Important project, product, technical, process, or content decision
 doc_type: decision_log
 status: active
 created: 2026-07-19
-updated: 2026-11-26
+updated: 2026-11-29
 tags:
   - project-memory
   - decisions
@@ -19,6 +19,10 @@ related:
 ---
 
 # Decisions
+
+## 2026-11-29
+
+- Validate Update fixtures in an isolated site copy to keep acceptance content out of the working tree and production output. Batch invalid content checks inside a real Astro build to avoid repeatedly starting the compiler. Preserve the positive end-to-end fixture and clean browser preview.
 
 ## 2026-11-26
 

@@ -69,3 +69,31 @@ test('reports failure when the mail binding rejects or returns no message ID', a
 		assert.equal((await response.json()).accepted, undefined);
 	}
 });
+
+test('invalid tokens never reach verification or email', async (t) => {
+	const { env, verify, send } = setup(t);
+	for (const token of [undefined, null, '', 0, false, {}, 'x'.repeat(2049), 'x'.repeat(4096)]) {
+		const response = await worker.fetch(post({ ...draft, token }), env);
+		assert.equal(response.status, 400, `token ${String(token).slice(0, 20)}`);
+	}
+	assert.equal(verify.mock.callCount(), 0);
+	assert.equal(send.mock.callCount(), 0);
+});
+
+test('only the complete verified identity permits delivery', async (t) => {
+	const { env, verify, send } = setup(t);
+	for (const success of [true, false, 'true', null]) {
+		for (const hostname of ['liewcf.org', 'example.org', null]) {
+			for (const action of ['contact', 'other', null]) {
+				const check = { success, hostname, action };
+				verify.mock.mockImplementation(async () => Response.json(check));
+				const before = send.mock.callCount();
+				const response = await worker.fetch(post(draft), env);
+				const accepted = success === true && hostname === 'liewcf.org' && action === 'contact';
+				assert.equal(response.status, accepted ? 200 : 403, JSON.stringify(check));
+				assert.equal(send.mock.callCount() - before, accepted ? 1 : 0, JSON.stringify(check));
+				assert.equal(verify.mock.calls.at(-1).arguments[1].body.get('response'), draft.token);
+			}
+		}
+	}
+});

@@ -3,23 +3,12 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { projectLiveUrl } from './lib/project-schema';
 
-const githubRepositoryUrl = z
-	.url()
-	.refine((value) => {
-		const url = new URL(value);
-		const pathParts = url.pathname.split('/').filter(Boolean);
-
-		return (
-			url.protocol === 'https:'
-			&& url.hostname === 'github.com'
-			&& url.port === ''
-			&& url.search === ''
-			&& url.hash === ''
-			&& !url.pathname.endsWith('/')
-			&& pathParts.length === 2
-			&& pathParts.every((part) => /^[A-Za-z0-9_.-]+$/.test(part))
-		);
-	}, 'Use a canonical HTTPS GitHub repository URL.');
+const githubRepositoryUrl = z.url().refine((value) => {
+	const pathname = URL.parse(value)?.pathname;
+	if (!pathname) return false;
+	return /^\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(pathname)
+		&& value === `https://github.com${pathname}`;
+}, 'Use a canonical HTTPS GitHub repository URL.');
 
 const publicUploadUrl = z
 	.string()
@@ -40,30 +29,14 @@ const projects = defineCollection({
 			liveUrl: projectLiveUrl.optional(),
 			coverImage: publicUploadUrl.optional(),
 		})
-		.superRefine((project, context) => {
-			if (project.featured && !project.repositoryUrl) {
-				context.addIssue({
-					code: 'custom',
-					message: 'Featured Projects require a public GitHub repository URL.',
-					path: ['repositoryUrl'],
-				});
-			}
-
-			if (project.featured && project.featuredOrder === undefined) {
-				context.addIssue({
-					code: 'custom',
-					message: 'Featured Projects require an explicit featuredOrder.',
-					path: ['featuredOrder'],
-				});
-			}
-
-			if (!project.featured && project.featuredOrder !== undefined) {
-				context.addIssue({
-					code: 'custom',
-					message: 'Non-featured Projects must not define featuredOrder.',
-					path: ['featuredOrder'],
-				});
-			}
+		.refine((project) => !project.featured || project.repositoryUrl, {
+			path: ['repositoryUrl'], message: 'Featured Projects require a public GitHub repository URL.',
+		})
+		.refine((project) => !project.featured || project.featuredOrder !== undefined, {
+			path: ['featuredOrder'], message: 'Featured Projects require an explicit featuredOrder.',
+		})
+		.refine((project) => project.featured || project.featuredOrder === undefined, {
+			path: ['featuredOrder'], message: 'Non-featured Projects must not define featuredOrder.',
 		}),
 });
 

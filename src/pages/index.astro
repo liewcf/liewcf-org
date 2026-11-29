@@ -139,27 +139,6 @@ const featuredProjectData = featuredProjects.map((project) => {
 			)}
 			<script is:inline define:vars={{ featuredProjects: featuredProjectData }}>
 		(async () => {
-			const revealTargets = document.querySelectorAll(
-				'.hero-copy, .hero-image, .focus-tile',
-			);
-
-			if (!('IntersectionObserver' in window)) {
-				revealTargets.forEach((el) => el.classList.add('is-revealed'));
-			} else {
-				const revealObserver = new IntersectionObserver(
-					(entries, observer) => {
-						entries.forEach((entry) => {
-							if (entry.isIntersecting) {
-								entry.target.classList.add('is-revealed');
-								observer.unobserve(entry.target);
-							}
-						});
-					},
-					{ threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
-				);
-				revealTargets.forEach((el) => revealObserver.observe(el));
-			}
-
 			const modelContext = document.modelContext;
 			if (typeof modelContext?.registerTool !== 'function') return;
 

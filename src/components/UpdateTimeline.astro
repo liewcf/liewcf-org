@@ -1,6 +1,6 @@
 ---
 import type { Update } from '../lib/updates';
-import { formatUpdateDate, getUpdateSlug } from '../lib/updates';
+import { formatUpdateDate } from '../lib/updates';
 
 interface Props {
 	updates: Update[];
@@ -19,7 +19,7 @@ const { updates, emptyMessage } = Astro.props;
 				<time datetime={update.data.publishedAt.toISOString()}>
 					{formatUpdateDate(update.data.publishedAt)}
 				</time>
-				<h3><a href={`/updates/${getUpdateSlug(update)}/`}>{update.data.title}</a></h3>
+				<h3><a href={`/updates/${update.id}/`}>{update.data.title}</a></h3>
 				<p>{update.data.summary}</p>
 			</li>
 		))}

@@ -3,7 +3,8 @@ import { z } from 'astro/zod';
 export const projectLiveUrl = z
 	.url()
 	.refine((value) => {
-		const url = new URL(value);
+		const url = URL.parse(value);
+		if (!url) return false;
 
 		return (
 			(url.protocol === 'http:' || url.protocol === 'https:')

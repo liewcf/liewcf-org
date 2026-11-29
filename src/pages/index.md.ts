@@ -4,7 +4,6 @@ import {
 	formatUpdateDate,
 	getPublishedUpdates,
 	getUpdateProject,
-	getUpdateSlug,
 } from '../lib/updates';
 
 const siteUrl = 'https://liewcf.org';
@@ -26,7 +25,7 @@ ${project.data.summary}
 	const updateEntries = await Promise.all(updates.map(async (update) => {
 		const project = await getUpdateProject(update);
 
-		return `- [${update.data.title}](${siteUrl}/updates/${getUpdateSlug(update)}/) — ${formatUpdateDate(update.data.publishedAt)}, [${project.data.title}](${siteUrl}/projects/${getProjectSlug(project)}/)`;
+		return `- [${update.data.title}](${siteUrl}/updates/${update.id}/) — ${formatUpdateDate(update.data.publishedAt)}, [${project.data.title}](${siteUrl}/projects/${getProjectSlug(project)}/)`;
 	}));
 	const updatesSection = updateEntries.length > 0
 		? updateEntries.join('\n')
