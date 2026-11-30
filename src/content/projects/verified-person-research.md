@@ -6,8 +6,7 @@ categories:
   - Codex
   - Developer Tool
   - Research
-featured: true
-featuredOrder: 4
+featured: false
 draft: false
 ---
 

@@ -5,7 +5,8 @@ repositoryUrl: https://github.com/liewcf/rewrite-text-shortcut
 categories:
   - macOS
   - Productivity
-featured: false
+featured: true
+featuredOrder: 6
 draft: false
 ---
 

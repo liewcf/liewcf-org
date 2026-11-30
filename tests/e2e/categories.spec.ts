@@ -6,7 +6,7 @@ test('filtering preserves exact category labels and distinguishes the All contro
 			const response = await route.fetch();
 			// Exercise allowed labels absent from the current catalog with its real markup and handlers.
 			const html = (await response.text()).replaceAll('Chrome Extension', 'A,B')
-				.replaceAll('WordPress', 'all').replaceAll('Developer Tool', ' spaced ');
+				.replaceAll('WordPress', 'all').replaceAll('Productivity', ' spaced ');
 			await route.fulfill({ response, body: html });
 		});
 		await page.goto(path);

@@ -23,6 +23,8 @@ related:
 
 ## 2026-11-30
 
+- Added Rewrite Text after ImageZoom in the homepage’s Selected Projects. Removed Verified Person Research and Public Draft Share from the selection. Both remain in the full catalog. The full local check passed, including 40 Playwright tests. Inspected the section at 1440 px and 390 px.
+
 - Marked Hydrogen Review as retired in the Projects catalog and removed it from the featured homepage and WebMCP results. Added an Update linking to the [GitHub retirement notice](https://github.com/liewcf/hydrogen-review-skill/releases/tag/v0.1.0) and linked it from the original launch post. The full local check passed, including seven Worker tests and 40 Playwright tests.
 
 ## 2026-11-29

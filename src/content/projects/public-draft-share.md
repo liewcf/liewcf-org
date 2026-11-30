@@ -5,8 +5,7 @@ repositoryUrl: https://github.com/liewcf/public-draft-share
 categories:
   - WordPress
   - Plugin
-featured: true
-featuredOrder: 6
+featured: false
 draft: false
 ---
 

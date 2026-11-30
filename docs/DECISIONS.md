@@ -4,7 +4,7 @@ description: Important project, product, technical, process, or content decision
 doc_type: decision_log
 status: active
 created: 2026-07-19
-updated: 2026-11-29
+updated: 2026-11-30
 tags:
   - project-memory
   - decisions
@@ -19,6 +19,10 @@ related:
 ---
 
 # Decisions
+
+## 2026-11-30
+
+- The owner selected Rewrite Text for the homepage’s Selected Projects and removed Verified Person Research and Public Draft Share from the selection. Both projects are still published in the catalog.
 
 ## 2026-11-29
 

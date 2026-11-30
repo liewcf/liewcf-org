@@ -58,22 +58,16 @@ const featuredProjects = [
 		categories: ['WordPress', 'Email', 'Plugin'],
 	},
 	{
-		slug: 'verified-person-research',
-		title: 'Verified Person Research',
-		summary: 'A Codex skill that produces cited, evidence-bounded professional background research without inventing missing facts.',
-		categories: ['Codex', 'Developer Tool', 'Research'],
-	},
-	{
 		slug: 'imagezoom',
 		title: 'ImageZoom',
 		summary: 'A small Chrome extension for zooming images on web pages.',
 		categories: ['Chrome Extension', 'JavaScript', 'Utility'],
 	},
 	{
-		slug: 'public-draft-share',
-		title: 'Public Draft Share',
-		summary: 'Share a WordPress draft for review. Anyone with the link can read it without an account. You can choose when the link expires or turn it off at any time.',
-		categories: ['WordPress', 'Plugin'],
+		slug: 'rewrite-text-shortcut',
+		title: 'Rewrite Text',
+		summary: 'A macOS shortcut that uses on-device Apple Intelligence to make English drafts clearer and more concise.',
+		categories: ['macOS', 'Productivity'],
 	},
 ];
 
@@ -95,9 +89,14 @@ const catalogProjects = [
 		summary: 'Pick up a coding task in Codex, Claude Code, or OpenCode. Shared Markdown files record what you decided, what you checked, and what to do next.',
 	},
 	{
-		slug: 'rewrite-text-shortcut',
-		title: 'Rewrite Text',
-		summary: 'A macOS shortcut that uses on-device Apple Intelligence to make English drafts clearer and more concise.',
+		slug: 'public-draft-share',
+		title: 'Public Draft Share',
+		summary: 'Share a WordPress draft for review. Anyone with the link can read it without an account. You can choose when the link expires or turn it off at any time.',
+	},
+	{
+		slug: 'verified-person-research',
+		title: 'Verified Person Research',
+		summary: 'A Codex skill that produces cited, evidence-bounded professional background research without inventing missing facts.',
 	},
 ];
 
@@ -693,7 +692,7 @@ test('static project filters narrow the curated project list', async ({ page }) 
 	const allButton = filters.getByRole('button', { name: 'All' });
 	const wordpressButton = filters.getByRole('button', { name: 'WordPress' });
 	const chromeExtensionButton = filters.getByRole('button', { name: 'Chrome Extension' });
-	const developerToolButton = filters.getByRole('button', { name: 'Developer Tool' });
+	const macosButton = filters.getByRole('button', { name: 'macOS' });
 	const status = page.getByRole('status');
 	const projectCards = page.locator('#project-grid .project-card');
 
@@ -701,9 +700,9 @@ test('static project filters narrow the curated project list', async ({ page }) 
 
 	await wordpressButton.click();
 	await expect(wordpressButton).toHaveAttribute('aria-pressed', 'true');
-	await expect(status).toHaveText('2 projects in WordPress');
+	await expect(status).toHaveText('1 project in WordPress');
 	await expect(projectCards.filter({ hasText: 'EnjinMel SMTP' })).toBeVisible();
-	await expect(projectCards.filter({ hasText: 'Public Draft Share' })).toBeVisible();
+	await expect(projectCards.filter({ hasText: 'Rewrite Text' })).toBeHidden();
 	await expect(projectCards.filter({ hasText: 'ImageZoom' })).toBeHidden();
 
 	await chromeExtensionButton.click();
@@ -711,14 +710,13 @@ test('static project filters narrow the curated project list', async ({ page }) 
 	await expect(status).toHaveText('2 projects in Chrome Extension');
 	await expect(projectCards.filter({ hasText: watchLaterTitle })).toBeVisible();
 	await expect(projectCards.filter({ hasText: 'ImageZoom' })).toBeVisible();
-	await expect(projectCards.filter({ hasText: 'Public Draft Share' })).toBeHidden();
+	await expect(projectCards.filter({ hasText: 'Rewrite Text' })).toBeHidden();
 	await expect(projectCards.filter({ hasText: 'EnjinMel SMTP' })).toBeHidden();
 
-	await developerToolButton.click();
-	await expect(developerToolButton).toHaveAttribute('aria-pressed', 'true');
-	await expect(status).toHaveText('1 project in Developer Tool');
-	await expect(projectCards.filter({ hasText: 'Hydrogen Review' })).toHaveCount(0);
-	await expect(projectCards.filter({ hasText: 'Verified Person Research' })).toBeVisible();
+	await macosButton.click();
+	await expect(macosButton).toHaveAttribute('aria-pressed', 'true');
+	await expect(status).toHaveText('1 project in macOS');
+	await expect(projectCards.filter({ hasText: 'Rewrite Text' })).toBeVisible();
 	await expect(projectCards.filter({ hasText: watchLaterTitle })).toBeHidden();
 
 	await allButton.click();
