@@ -42,14 +42,9 @@ const watchLaterTitle = 'Watch Later Manager for YouTube™';
 const watchLaterStoreUrl = 'https://chromewebstore.google.com/detail/jleceiefdnhnjifpebbnlgjbmhijnmpn';
 const rewriteTextReleaseUrl = 'https://github.com/liewcf/rewrite-text-shortcut/releases/tag/v1.0.0';
 const rewriteTextDownloadUrl = 'https://github.com/liewcf/rewrite-text-shortcut/releases/download/v1.0.0/Rewrite.Text.shortcut';
+const hydrogenReviewReleaseUrl = 'https://github.com/liewcf/hydrogen-review-skill/releases/tag/v0.1.0';
 
 const featuredProjects = [
-	{
-		slug: 'hydrogen-review-skill',
-		title: 'Hydrogen Review',
-		summary: 'Get a second code review in Codex. Gemini reviews the changes you select, and Codex checks its findings against the code.',
-		categories: ['Codex', 'Developer Tool'],
-	},
 	{
 		slug: 'youtube-watchlist-manager',
 		title: watchLaterTitle,
@@ -90,6 +85,11 @@ const catalogProjects = [
 		summary: 'A native macOS menu-bar Pomodoro timer that follows keyboard and mouse activity, counting focused work as active time and breaks as wall-clock time.',
 	},
 	{
+		slug: 'hydrogen-review-skill',
+		title: 'Hydrogen Review',
+		summary: 'A retired Codex skill that used Gemini through Antigravity for a second code review.',
+	},
+	{
 		slug: 'project-memory',
 		title: 'Project Memory',
 		summary: 'Pick up a coding task in Codex, Claude Code, or OpenCode. Shared Markdown files record what you decided, what you checked, and what to do next.',
@@ -102,6 +102,13 @@ const catalogProjects = [
 ];
 
 const sourcedUpdates = [
+	{
+		slug: 'hydrogen-review-retired',
+		title: 'Hydrogen Review has been retired',
+		project: 'hydrogen-review-skill',
+		date: 'November 30, 2026',
+		source: hydrogenReviewReleaseUrl,
+	},
 	{
 		slug: 'imagezoom-0-1-5',
 		title: 'Image Zoom 0.1.5 fixes zoom and pan on more sites',
@@ -315,7 +322,7 @@ test('representative page types remain keyboard-usable and readable without hori
 		['/projects/', true],
 		...catalogProjects.map(({ slug }) => [`/projects/${slug}/`, true] as const),
 		['/updates/', true],
-		['/updates/hydrogen-review-public-launch/', true],
+		['/updates/hydrogen-review-retired/', true],
 		['/updates/project-memory-cross-agent-handoffs/', true],
 		['/updates/public-draft-share-1-0-2-preview-links/', true],
 		['/updates/auto-tomato-1-1-1-manual-package/', true],
@@ -446,6 +453,10 @@ test('published project details are canonical case studies with factual Updates 
 		if (project.slug === 'rewrite-text-shortcut') {
 			await expect(page.getByRole('link', { name: 'Download Rewrite Text v1.0.0' })).toHaveAttribute('href', rewriteTextDownloadUrl);
 		}
+		if (project.slug === 'hydrogen-review-skill') {
+			await expect(page.locator('.project-meta').getByText('Retired', { exact: true })).toBeVisible();
+			await expect(page.getByRole('link', { name: 'Retirement notice on GitHub' })).toHaveAttribute('href', hydrogenReviewReleaseUrl);
+		}
 		if (project.slug === 'auto-tomato') {
 			await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
 		} else {
@@ -507,6 +518,9 @@ test('Updates index publishes factual Project-linked entries in reverse chronolo
 		await page.goto(`/updates/${slug}/`);
 		await expect(page.getByRole('link', { name: projectTitle, exact: true })).toHaveAttribute('href', `/projects/${project}/`);
 		await expect(page.locator('.update-content')).not.toBeEmpty();
+		if (slug === 'hydrogen-review-public-launch') {
+			await expect(page.getByRole('link', { name: 'Hydrogen Review has been retired' })).toHaveAttribute('href', '/updates/hydrogen-review-retired/');
+		}
 		const update = sourcedUpdates.find((entry) => entry.slug === slug);
 		if (update) {
 			const sources = page.locator('.update-content a');
@@ -702,8 +716,8 @@ test('static project filters narrow the curated project list', async ({ page }) 
 
 	await developerToolButton.click();
 	await expect(developerToolButton).toHaveAttribute('aria-pressed', 'true');
-	await expect(status).toHaveText('2 projects in Developer Tool');
-	await expect(projectCards.filter({ hasText: 'Hydrogen Review' })).toBeVisible();
+	await expect(status).toHaveText('1 project in Developer Tool');
+	await expect(projectCards.filter({ hasText: 'Hydrogen Review' })).toHaveCount(0);
 	await expect(projectCards.filter({ hasText: 'Verified Person Research' })).toBeVisible();
 	await expect(projectCards.filter({ hasText: watchLaterTitle })).toBeHidden();
 

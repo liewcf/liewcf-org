@@ -1,19 +1,17 @@
 ---
 title: Hydrogen Review
-summary: Get a second code review in Codex. Gemini reviews the changes you select, and Codex checks its findings against the code.
+summary: A retired Codex skill that used Gemini through Antigravity for a second code review.
 repositoryUrl: https://github.com/liewcf/hydrogen-review-skill
 categories:
   - Codex
   - Developer Tool
-featured: true
-featuredOrder: 1
+featured: false
 draft: false
+status: Retired
 ---
 
-## How it works
+Hydrogen Review was retired on November 30, 2026. The GitHub repository is archived and the install ZIP has been retired. [Retirement notice on GitHub](https://github.com/liewcf/hydrogen-review-skill/releases/tag/v0.1.0)
 
-Ask Codex to review uncommitted changes, a commit, or a branch comparison. Hydrogen Review sends the selected diff and relevant files to Gemini 4 Hydrogen High through Antigravity CLI. Codex checks the findings against your code and points you to the affected lines. The review is read-only.
+## How it worked
 
-## Getting started
-
-The launcher runs on macOS and needs Codex and a signed-in Antigravity CLI with access to Gemini 4 Hydrogen High. Google receives the review prompt and any code or context you approve for sharing. [Installation and usage instructions](https://github.com/liewcf/hydrogen-review-skill#install)
+The skill sent an approved diff and relevant files to Gemini 4 Hydrogen High through the Antigravity CLI. Codex checked the findings against the source and pointed to the affected lines. The review was read-only.

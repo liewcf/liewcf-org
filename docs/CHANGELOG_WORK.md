@@ -4,7 +4,7 @@ description: Dated notes on changed files, deliverables, tooling, checks, and ve
 doc_type: work_log
 status: active
 created: 2026-07-19
-updated: 2026-11-29
+updated: 2026-11-30
 tags:
   - project-memory
   - changelog
@@ -20,6 +20,10 @@ related:
 ---
 
 # Work Changelog
+
+## 2026-11-30
+
+- Marked Hydrogen Review as retired in the Projects catalog and removed it from the featured homepage and WebMCP results. Added an Update linking to the [GitHub retirement notice](https://github.com/liewcf/hydrogen-review-skill/releases/tag/v0.1.0) and linked it from the original launch post. The full local check passed, including seven Worker tests and 40 Playwright tests.
 
 ## 2026-11-29
 
