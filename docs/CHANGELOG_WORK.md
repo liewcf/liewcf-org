@@ -24,6 +24,7 @@ related:
 ## 2026-12-01
 
 - Added MovieMode to the Projects catalog with setup instructions and a universal Mac download. Added the [v0.3.0 release](https://github.com/liewcf/movie-mode/releases/tag/v0.3.0) to Updates. The local production build includes it on the homepage, the Project timeline, RSS, the sitemap, and generated Markdown. `npm run check` passed seven Worker tests and 40 Playwright tests. Inspected the catalog card and both detail pages at 1440 px and 390 px.
+- Cloudflare Pages published [`51d2834`](https://github.com/liewcf/liewcf-org/commit/51d28343eb4d9f0c5ba6ba01432ac2fd13ffde85) from `main` as [deployment `a146a707`](https://a146a707.liewcf-org.pages.dev/). Both live detail pages and their indexes returned HTTP 200. Verified the canonical URLs, the links between the Project and Update, the ZIP download link, and the GitHub release link.
 
 ## 2026-11-30
 
