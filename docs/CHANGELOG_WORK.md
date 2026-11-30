@@ -24,6 +24,7 @@ related:
 ## 2026-11-30
 
 - Added Rewrite Text after ImageZoom in the homepage’s Selected Projects. Removed Verified Person Research and Public Draft Share from the selection. Both remain in the full catalog. The full local check passed, including 40 Playwright tests. Inspected the section at 1440 px and 390 px.
+- Cloudflare Pages deployed `d1e81fc` from `main` to production as `66256815`. The live Selected Projects HTML matched the deployment exactly. Rewrite Text appeared after ImageZoom, the two removed cards were absent, and all three project detail pages returned HTTP 200. [Commit](https://github.com/liewcf/liewcf-org/commit/d1e81fcf1722db261a51ec9ac829e159dcae4082) · [Cloudflare deployment](https://66256815.liewcf-org.pages.dev/) · [Live homepage](https://liewcf.org/)
 
 - Marked Hydrogen Review as retired in the Projects catalog and removed it from the featured homepage and WebMCP results. Added an Update linking to the [GitHub retirement notice](https://github.com/liewcf/hydrogen-review-skill/releases/tag/v0.1.0) and linked it from the original launch post. The full local check passed, including seven Worker tests and 40 Playwright tests.
 
