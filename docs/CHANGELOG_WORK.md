@@ -4,7 +4,7 @@ description: Dated notes on changed files, deliverables, tooling, checks, and ve
 doc_type: work_log
 status: active
 created: 2026-07-19
-updated: 2026-11-30
+updated: 2026-12-01
 tags:
   - project-memory
   - changelog
@@ -20,6 +20,10 @@ related:
 ---
 
 # Work Changelog
+
+## 2026-12-01
+
+- Added MovieMode to the Projects catalog with setup instructions and a universal Mac download. Added the [v0.3.0 release](https://github.com/liewcf/movie-mode/releases/tag/v0.3.0) to Updates. The local production build includes it on the homepage, the Project timeline, RSS, the sitemap, and generated Markdown. `npm run check` passed seven Worker tests and 40 Playwright tests. Inspected the catalog card and both detail pages at 1440 px and 390 px.
 
 ## 2026-11-30
 

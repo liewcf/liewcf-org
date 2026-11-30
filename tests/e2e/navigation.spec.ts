@@ -43,6 +43,8 @@ const watchLaterStoreUrl = 'https://chromewebstore.google.com/detail/jleceiefdnh
 const rewriteTextReleaseUrl = 'https://github.com/liewcf/rewrite-text-shortcut/releases/tag/v1.0.0';
 const rewriteTextDownloadUrl = 'https://github.com/liewcf/rewrite-text-shortcut/releases/download/v1.0.0/Rewrite.Text.shortcut';
 const hydrogenReviewReleaseUrl = 'https://github.com/liewcf/hydrogen-review-skill/releases/tag/v0.1.0';
+const movieModeReleaseUrl = 'https://github.com/liewcf/movie-mode/releases/tag/v0.3.0';
+const movieModeDownloadUrl = 'https://github.com/liewcf/movie-mode/releases/download/v0.3.0/MovieMode-v0.3.0.zip';
 
 const featuredProjects = [
 	{
@@ -84,6 +86,11 @@ const catalogProjects = [
 		summary: 'A retired Codex skill that used Gemini through Antigravity for a second code review.',
 	},
 	{
+		slug: 'movie-mode',
+		title: 'MovieMode',
+		summary: 'A macOS menu bar app that blacks out extra displays while you watch on one screen.',
+	},
+	{
 		slug: 'project-memory',
 		title: 'Project Memory',
 		summary: 'Pick up a coding task in Codex, Claude Code, or OpenCode. Shared Markdown files record what you decided, what you checked, and what to do next.',
@@ -101,6 +108,13 @@ const catalogProjects = [
 ];
 
 const sourcedUpdates = [
+	{
+		slug: 'movie-mode-0-3-0',
+		title: 'MovieMode v0.3.0 starts when you open the app',
+		project: 'movie-mode',
+		date: 'December 1, 2026',
+		source: movieModeReleaseUrl,
+	},
 	{
 		slug: 'hydrogen-review-retired',
 		title: 'Hydrogen Review has been retired',
@@ -429,8 +443,9 @@ test('project catalog lists published projects in order with accessible filterin
 	await expect(cards.filter({ hasText: 'Verified Person Research' })).toBeVisible();
 
 	await filters.getByRole('button', { name: 'macOS' }).click();
-	await expect(status).toHaveText('2 projects in macOS');
+	await expect(status).toHaveText('3 projects in macOS');
 	await expect(cards.filter({ hasText: 'Auto-Tomato' })).toBeVisible();
+	await expect(cards.filter({ hasText: 'MovieMode' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Rewrite Text' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Verified Person Research' })).toBeHidden();
 });
@@ -451,6 +466,9 @@ test('published project details are canonical case studies with factual Updates 
 		}
 		if (project.slug === 'rewrite-text-shortcut') {
 			await expect(page.getByRole('link', { name: 'Download Rewrite Text v1.0.0' })).toHaveAttribute('href', rewriteTextDownloadUrl);
+		}
+		if (project.slug === 'movie-mode') {
+			await expect(page.getByRole('link', { name: 'Download MovieMode v0.3.0' })).toHaveAttribute('href', movieModeDownloadUrl);
 		}
 		if (project.slug === 'hydrogen-review-skill') {
 			await expect(page.locator('.project-meta').getByText('Retired', { exact: true })).toBeVisible();
