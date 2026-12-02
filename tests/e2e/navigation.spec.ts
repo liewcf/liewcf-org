@@ -109,6 +109,13 @@ const catalogProjects = [
 
 const sourcedUpdates = [
 	{
+		slug: 'verified-person-research-0-2',
+		title: 'Verified Person Research v0.2',
+		project: 'verified-person-research',
+		date: 'December 2, 2026',
+		source: 'https://github.com/liewcf/verified-person-research/blob/7707f378ba1ad5e0f726285099a375e35fee47b6/RELEASES.md#v02--research-routing-and-evidence-safeguards',
+	},
+	{
 		slug: 'movie-mode-0-3-0',
 		title: 'MovieMode v0.3.0 starts when you open the app',
 		project: 'movie-mode',

@@ -4,7 +4,7 @@ description: Dated notes on changed files, deliverables, tooling, checks, and ve
 doc_type: work_log
 status: active
 created: 2026-07-19
-updated: 2026-12-01
+updated: 2026-12-02
 tags:
   - project-memory
   - changelog
@@ -20,6 +20,11 @@ related:
 ---
 
 # Work Changelog
+
+## 2026-12-02
+
+- Updated the Verified Person Research Project and added a dated v0.2 Update covering research routing, evidence checks, and report saving. Both pages link to the repository’s release and verification records.
+- Passed `npm run check` with seven Worker tests and 40 Playwright tests. Verified the release on the homepage, Updates index, Project timeline, RSS, sitemap, and generated Markdown. Rechecked the final content against `origin/main` at `4e4d24a` and inspected both detail pages at 1440 px and 390 px.
 
 ## 2026-12-01
 
