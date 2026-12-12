@@ -98,7 +98,7 @@ const catalogProjects = [
 	{
 		slug: 'public-draft-share',
 		title: 'Public Draft Share',
-		summary: 'Share a WordPress draft for review. Anyone with the link can read it without an account. You can choose when the link expires or turn it off at any time.',
+		summary: 'Share a WordPress draft for review. Anyone with the link can read it without an account. You can choose when the link expires or disable it.',
 	},
 	{
 		slug: 'verified-person-research',
@@ -114,6 +114,13 @@ const sourcedUpdates = [
 		project: 'enjinmel-smtp',
 		date: 'December 12, 2026',
 		source: 'https://github.com/liewcf/enjinmel-smtp/commit/2a19c4b36782e6b680f2ecf7eb7d1acb4b735f94',
+	},
+	{
+		slug: 'public-draft-share-1-0-3',
+		title: 'Public Draft Share 1.0.3 checks when preview links expire',
+		project: 'public-draft-share',
+		date: 'December 12, 2026',
+		source: 'https://github.com/liewcf/public-draft-share/commit/3d79056893763e30fb8ab497b515f4b4d773a228',
 	},
 	{
 		slug: 'verified-person-research-0-2',
@@ -351,6 +358,7 @@ test('representative page types remain keyboard-usable and readable without hori
 		['/updates/', true],
 		['/updates/hydrogen-review-retired/', true],
 		['/updates/project-memory-cross-agent-handoffs/', true],
+		['/updates/public-draft-share-1-0-3/', true],
 		['/updates/public-draft-share-1-0-2-preview-links/', true],
 		['/updates/auto-tomato-1-1-1-manual-package/', true],
 		['/updates/verified-person-research-codex-first-release/', true],

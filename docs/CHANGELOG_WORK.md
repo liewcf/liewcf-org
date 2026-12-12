@@ -23,6 +23,8 @@ related:
 
 ## 2026-12-12
 
+- Added the Public Draft Share 1.0.3 Update and revised the Project instructions for saving a draft, checking expiry, and retrying Disable. Updated the inventory and browser tests. Local npm run check passed, including 40 browser tests and both pages at 390 px and 1440 px. No deployment.
+
 - Added the EnjinMel SMTP 0.2.7 release candidate to Updates and the Playwright expectations. Verified the homepage, Updates index, Project timeline, RSS, sitemap, and generated Markdown locally. Inspected the detail page at 390 px and 1440 px. No deployment.
 
 ## 2026-12-02
