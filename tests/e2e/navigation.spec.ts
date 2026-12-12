@@ -109,6 +109,13 @@ const catalogProjects = [
 
 const sourcedUpdates = [
 	{
+		slug: 'enjinmel-smtp-0-2-7',
+		title: 'EnjinMel SMTP 0.2.7 fixes unintended recipients and email logging',
+		project: 'enjinmel-smtp',
+		date: 'December 12, 2026',
+		source: 'https://github.com/liewcf/enjinmel-smtp/commit/2a19c4b36782e6b680f2ecf7eb7d1acb4b735f94',
+	},
+	{
 		slug: 'verified-person-research-0-2',
 		title: 'Verified Person Research v0.2',
 		project: 'verified-person-research',
