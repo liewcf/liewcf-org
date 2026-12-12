@@ -4,7 +4,7 @@ description: Dated notes on changed files, deliverables, tooling, checks, and ve
 doc_type: work_log
 status: active
 created: 2026-07-19
-updated: 2026-12-01
+updated: 2026-12-12
 tags:
   - project-memory
   - changelog
@@ -20,6 +20,10 @@ related:
 ---
 
 # Work Changelog
+
+## 2026-12-12
+
+- Added the EnjinMel SMTP 0.2.7 release candidate to Updates and the Playwright expectations. Verified the homepage, Updates index, Project timeline, RSS, sitemap, and generated Markdown locally. Inspected the detail page at 390 px and 1440 px. No deployment.
 
 ## 2026-12-01
 
