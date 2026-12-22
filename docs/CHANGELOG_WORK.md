@@ -4,7 +4,7 @@ description: Dated notes on changed files, deliverables, tooling, checks, and ve
 doc_type: work_log
 status: active
 created: 2026-07-19
-updated: 2026-12-12
+updated: 2026-12-22
 tags:
   - project-memory
   - changelog
@@ -20,6 +20,10 @@ related:
 ---
 
 # Work Changelog
+
+## 2026-12-22
+
+- Added the [Image Zoom v0.1.6 Update](https://liewcf.org/updates/imagezoom-0-1-6/) about hidden images and the new homepage changelog. Confirmed the Chrome Web Store listed 0.1.6. Updated the published count and Playwright coverage. `npm run check` passed all seven Worker tests and 40 browser tests. Inspected the page at 390 px and 1440 px.
 
 ## 2026-12-12
 

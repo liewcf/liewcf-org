@@ -109,6 +109,13 @@ const catalogProjects = [
 
 const sourcedUpdates = [
 	{
+		slug: 'imagezoom-0-1-6',
+		title: 'Image Zoom v0.1.6 skips hidden images',
+		project: 'imagezoom',
+		date: 'December 22, 2026',
+		source: 'https://github.com/liewcf/imagezoom/commit/81c22325a38d135f511e02c4d586c1c686e185d7',
+	},
+	{
 		slug: 'enjinmel-smtp-0-2-7',
 		title: 'EnjinMel SMTP 0.2.7 fixes unintended recipients and email logging',
 		project: 'enjinmel-smtp',
@@ -356,6 +363,7 @@ test('representative page types remain keyboard-usable and readable without hori
 		['/projects/', true],
 		...catalogProjects.map(({ slug }) => [`/projects/${slug}/`, true] as const),
 		['/updates/', true],
+		['/updates/imagezoom-0-1-6/', true],
 		['/updates/hydrogen-review-retired/', true],
 		['/updates/project-memory-cross-agent-handoffs/', true],
 		['/updates/public-draft-share-1-0-3/', true],
