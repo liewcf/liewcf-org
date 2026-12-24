@@ -5,6 +5,7 @@ interface Props {
 	canonicalPath?: string;
 	ogTitle?: string;
 	socialDescription?: string;
+	socialImage?: string;
 	structuredData?: Record<string, unknown>;
 }
 
@@ -14,9 +15,11 @@ const {
 	canonicalPath = '/',
 	ogTitle = title,
 	socialDescription = description,
+	socialImage = '/assets/og-image.jpg',
 	structuredData,
 } = Astro.props;
 const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://liewcf.org').toString();
+const imageUrl = new URL(socialImage, canonicalUrl).href;
 const currentPath = Astro.url.pathname;
 ---
 
@@ -33,12 +36,12 @@ const currentPath = Astro.url.pathname;
 		<meta property="og:title" content={ogTitle}>
 		<meta property="og:description" content={socialDescription}>
 		<meta property="og:url" content={canonicalUrl}>
-		<meta property="og:image" content="https://liewcf.org/assets/og-image.jpg">
+		<meta property="og:image" content={imageUrl}>
 		<meta property="og:site_name" content="Liew CheonFong">
 		<meta name="twitter:card" content="summary_large_image">
 		<meta name="twitter:title" content={ogTitle}>
 		<meta name="twitter:description" content={socialDescription}>
-		<meta name="twitter:image" content="https://liewcf.org/assets/og-image.jpg">
+		<meta name="twitter:image" content={imageUrl}>
 		<link rel="icon" href="/favicon.ico" sizes="any">
 		<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 		<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">

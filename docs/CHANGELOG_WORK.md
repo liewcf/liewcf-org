@@ -4,7 +4,7 @@ description: Dated notes on changed files, deliverables, tooling, checks, and ve
 doc_type: work_log
 status: active
 created: 2026-07-19
-updated: 2026-12-22
+updated: 2026-12-24
 tags:
   - project-memory
   - changelog
@@ -20,6 +20,11 @@ related:
 ---
 
 # Work Changelog
+
+## 2026-12-24
+
+- Added the [Image Zoom 0.2.0 Update](https://liewcf.org/updates/imagezoom-0-2-0/) and revised the [Project](https://liewcf.org/projects/imagezoom/). Added direct store links, a butterfly comparison for the page and link previews, and a self-hosted 15-second demo with English captions.
+- The new browser test first returned 404 for the missing Update. After the changes, `npm run check` passed all seven Worker tests and 41 browser tests. Checked the homepage, Project, Update, RSS, sitemap, generated Markdown and responsive layouts locally.
 
 ## 2026-12-22
 

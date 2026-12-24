@@ -61,8 +61,8 @@ const featuredProjects = [
 	},
 	{
 		slug: 'imagezoom',
-		title: 'ImageZoom',
-		summary: 'A small Chrome extension for zooming images on web pages.',
+		title: 'Image Zoom',
+		summary: 'Double-click a photo or screenshot in Chrome to zoom in. The rest of the page stays the same size.',
 		categories: ['Chrome Extension', 'JavaScript', 'Utility'],
 	},
 	{
@@ -108,6 +108,13 @@ const catalogProjects = [
 ];
 
 const sourcedUpdates = [
+	{
+		slug: 'imagezoom-0-2-0',
+		title: 'Image Zoom 0.2.0 in 15 seconds',
+		project: 'imagezoom',
+		date: 'December 24, 2026',
+		source: 'https://github.com/liewcf/imagezoom/releases/tag/v0.2.0',
+	},
 	{
 		slug: 'imagezoom-0-1-6',
 		title: 'Image Zoom v0.1.6 skips hidden images',
@@ -363,6 +370,7 @@ test('representative page types remain keyboard-usable and readable without hori
 		['/projects/', true],
 		...catalogProjects.map(({ slug }) => [`/projects/${slug}/`, true] as const),
 		['/updates/', true],
+		['/updates/imagezoom-0-2-0/', true],
 		['/updates/imagezoom-0-1-6/', true],
 		['/updates/hydrogen-review-retired/', true],
 		['/updates/project-memory-cross-agent-handoffs/', true],
@@ -459,12 +467,12 @@ test('project catalog lists published projects in order with accessible filterin
 	await expect(status).toHaveText('2 projects in WordPress');
 	await expect(cards.filter({ hasText: 'EnjinMel SMTP' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Public Draft Share' })).toBeVisible();
-	await expect(cards.filter({ hasText: 'ImageZoom' })).toBeHidden();
+	await expect(cards.filter({ hasText: 'Image Zoom' })).toBeHidden();
 
 	await filters.getByRole('button', { name: 'Chrome Extension' }).click();
 	await expect(status).toHaveText('2 projects in Chrome Extension');
 	await expect(cards.filter({ hasText: watchLaterTitle })).toBeVisible();
-	await expect(cards.filter({ hasText: 'ImageZoom' })).toBeVisible();
+	await expect(cards.filter({ hasText: 'Image Zoom' })).toBeVisible();
 
 	await filters.getByRole('button', { name: 'Developer Tool' }).click();
 	await expect(status).toHaveText('3 projects in Developer Tool');
@@ -538,8 +546,29 @@ test('published project details are canonical case studies with factual Updates 
 	await page.goto('/projects/imagezoom/');
 	await expect(page.locator('.project-meta')).not.toContainText('Status');
 	await expect(page.getByRole('link', { name: 'Visit project' })).toHaveCount(0);
-	await expect(page.locator('.case-study-cover')).toHaveCount(0);
+	await expect(page.getByRole('img', { name: /monarch butterfly/i })).toBeVisible();
 	await expect(page.getByRole('heading', { level: 2, name: 'Useful administration' })).toHaveCount(0);
+});
+
+test('Image Zoom offers a direct install and an on-demand video from the launch update', async ({ page }) => {
+	const store = 'https://chromewebstore.google.com/detail/lkegbkodpcgmeaphnkmfcbdmdbnnaini';
+	const cover = 'https://liewcf.org/uploads/imagezoom/monarch-zoom-social.jpg';
+	const response = await page.goto('/updates/imagezoom-0-2-0/');
+	expect(response?.status()).toBe(200);
+	await expect(page.getByRole('link', { name: 'Add to Chrome', exact: true })).toHaveAttribute('href', store);
+	await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', cover);
+	await page.getByRole('link', { name: 'Watch the 15-second demo' }).click();
+	await expect(page).toHaveURL(/\/projects\/imagezoom\/#demo$/);
+	await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', cover);
+	await expect(page.getByRole('link', { name: 'Add to Chrome', exact: true })).toHaveAttribute('href', store);
+	const player = page.locator('#demo video');
+	await expect(player).toBeInViewport();
+	await expect(player).toHaveAttribute('preload', 'none');
+	await expect(player).toHaveJSProperty('controls', true);
+	await expect(player).toHaveJSProperty('autoplay', false);
+	await expect(player).toHaveAttribute('src', '/uploads/imagezoom/image-zoom-0.2.0.mp4');
+	await expect(player.locator('track[kind="captions"][srclang="en"]')).toHaveAttribute('src', '/uploads/imagezoom/image-zoom-en.vtt');
+	await expect(page.getByRole('link', { name: 'add Image Zoom to Chrome', exact: true })).toHaveAttribute('href', store);
 });
 
 test('Updates index publishes factual Project-linked entries in reverse chronology', async ({ page }) => {
@@ -751,13 +780,13 @@ test('static project filters narrow the curated project list', async ({ page }) 
 	await expect(status).toHaveText('1 project in WordPress');
 	await expect(projectCards.filter({ hasText: 'EnjinMel SMTP' })).toBeVisible();
 	await expect(projectCards.filter({ hasText: 'Rewrite Text' })).toBeHidden();
-	await expect(projectCards.filter({ hasText: 'ImageZoom' })).toBeHidden();
+	await expect(projectCards.filter({ hasText: 'Image Zoom' })).toBeHidden();
 
 	await chromeExtensionButton.click();
 	await expect(chromeExtensionButton).toHaveAttribute('aria-pressed', 'true');
 	await expect(status).toHaveText('2 projects in Chrome Extension');
 	await expect(projectCards.filter({ hasText: watchLaterTitle })).toBeVisible();
-	await expect(projectCards.filter({ hasText: 'ImageZoom' })).toBeVisible();
+	await expect(projectCards.filter({ hasText: 'Image Zoom' })).toBeVisible();
 	await expect(projectCards.filter({ hasText: 'Rewrite Text' })).toBeHidden();
 	await expect(projectCards.filter({ hasText: 'EnjinMel SMTP' })).toBeHidden();
 

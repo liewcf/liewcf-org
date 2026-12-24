@@ -23,6 +23,7 @@ const slug = getProjectSlug(project);
 const { Content } = await render(project);
 const updates = await getVisibleUpdatesForProject(project);
 const description = project.data.summary;
+const chromeStore = project.data.liveUrl?.startsWith('https://chromewebstore.google.com/detail/');
 ---
 
 <SiteLayout
@@ -31,6 +32,7 @@ const description = project.data.summary;
 	canonicalPath={`/projects/${slug}/`}
 	ogTitle={project.data.title}
 	socialDescription={description}
+	socialImage={project.data.coverImage}
 >
 	<article class="case-study">
 		<header class="case-study-header">
@@ -41,6 +43,12 @@ const description = project.data.summary;
 				{project.data.categories.map((category) => <li>{category}</li>)}
 			</ul>
 			<dl class="project-meta">
+				{chromeStore && (
+					<div>
+						<dt>Free for desktop Chrome</dt>
+						<dd class="profile-links"><a class="profile-link-primary" href={project.data.liveUrl}>Add to Chrome</a></dd>
+					</div>
+				)}
 				{project.data.status && (
 					<div>
 						<dt>Status</dt>
@@ -55,7 +63,7 @@ const description = project.data.summary;
 						</dd>
 					</div>
 				)}
-				{project.data.liveUrl && (
+				{project.data.liveUrl && !chromeStore && (
 					<div>
 						<dt>Live</dt>
 						<dd>
@@ -65,7 +73,7 @@ const description = project.data.summary;
 				)}
 			</dl>
 			{project.data.coverImage && (
-				<img class="case-study-cover" src={project.data.coverImage} alt="" loading="eager">
+				<img class="case-study-cover" src={project.data.coverImage} alt={project.data.coverAlt ?? ''} loading="eager">
 			)}
 		</header>
 

@@ -4,7 +4,7 @@ description: Important project, product, technical, process, or content decision
 doc_type: decision_log
 status: active
 created: 2026-07-19
-updated: 2026-11-30
+updated: 2026-12-24
 tags:
   - project-memory
   - decisions
@@ -19,6 +19,10 @@ related:
 ---
 
 # Decisions
+
+## 2026-12-24
+
+- Use the Project cover for its own social preview and related Updates when available. Keep the default image for other pages. Host the Image Zoom video and captions locally so the demo needs no external player and loads on request.
 
 ## 2026-11-30
 

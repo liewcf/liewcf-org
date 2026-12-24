@@ -28,6 +28,7 @@ const projects = defineCollection({
 			status: z.string().min(1).optional(),
 			liveUrl: projectLiveUrl.optional(),
 			coverImage: publicUploadUrl.optional(),
+			coverAlt: z.string().min(1).optional(),
 		})
 		.refine((project) => !project.featured || project.repositoryUrl, {
 			path: ['repositoryUrl'], message: 'Featured Projects require a public GitHub repository URL.',
