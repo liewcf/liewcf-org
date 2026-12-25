@@ -44,6 +44,8 @@ const rewriteTextReleaseUrl = 'https://github.com/liewcf/rewrite-text-shortcut/r
 const rewriteTextDownloadUrl = 'https://github.com/liewcf/rewrite-text-shortcut/releases/download/v1.0.0/Rewrite.Text.shortcut';
 const hydrogenReviewReleaseUrl = 'https://github.com/liewcf/hydrogen-review-skill/releases/tag/v0.1.0';
 const movieModeReleaseUrl = 'https://github.com/liewcf/movie-mode/releases/tag/v0.3.0';
+const resizerStoreUrl = 'https://chromewebstore.google.com/detail/frens-window-resizer/gnlehmpnihekcfhjlncjejfjpeeiadfc';
+const resizerReleaseUrl = 'https://github.com/liewcf/frens-window-resizer/releases/tag/1.0.2';
 const movieModeDownloadUrl = 'https://github.com/liewcf/movie-mode/releases/download/v0.3.0/MovieMode-v0.3.0.zip';
 
 const featuredProjects = [
@@ -81,6 +83,11 @@ const catalogProjects = [
 		summary: 'A native macOS menu-bar Pomodoro timer that follows keyboard and mouse activity, counting focused work as active time and breaks as wall-clock time.',
 	},
 	{
+		slug: 'frens-window-resizer',
+		title: 'Frens Window Resizer',
+		summary: 'Resize your Chrome window to a phone or tablet preset, then restore its previous size and position.',
+	},
+	{
 		slug: 'hydrogen-review-skill',
 		title: 'Hydrogen Review',
 		summary: 'A retired Codex skill that used Gemini through Antigravity for a second code review.',
@@ -108,6 +115,13 @@ const catalogProjects = [
 ];
 
 const sourcedUpdates = [
+	{
+		slug: 'frens-window-resizer-1-0-2',
+		title: 'Frens Window Resizer 1.0.2 removes the browsing-history warning',
+		project: 'frens-window-resizer',
+		date: 'December 25, 2026',
+		source: resizerReleaseUrl,
+	},
 	{
 		slug: 'imagezoom-0-2-0',
 		title: 'Image Zoom 0.2.0 in 15 seconds',
@@ -370,6 +384,7 @@ test('representative page types remain keyboard-usable and readable without hori
 		['/projects/', true],
 		...catalogProjects.map(({ slug }) => [`/projects/${slug}/`, true] as const),
 		['/updates/', true],
+		['/updates/frens-window-resizer-1-0-2/', true],
 		['/updates/imagezoom-0-2-0/', true],
 		['/updates/imagezoom-0-1-6/', true],
 		['/updates/hydrogen-review-retired/', true],
@@ -470,7 +485,8 @@ test('project catalog lists published projects in order with accessible filterin
 	await expect(cards.filter({ hasText: 'Image Zoom' })).toBeHidden();
 
 	await filters.getByRole('button', { name: 'Chrome Extension' }).click();
-	await expect(status).toHaveText('2 projects in Chrome Extension');
+	await expect(status).toHaveText('3 projects in Chrome Extension');
+	await expect(cards.filter({ hasText: 'Frens Window Resizer' })).toBeVisible();
 	await expect(cards.filter({ hasText: watchLaterTitle })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Image Zoom' })).toBeVisible();
 
@@ -504,6 +520,9 @@ test('published project details are canonical case studies with factual Updates 
 		}
 		if (project.slug === 'rewrite-text-shortcut') {
 			await expect(page.getByRole('link', { name: 'Download Rewrite Text v1.0.0' })).toHaveAttribute('href', rewriteTextDownloadUrl);
+		}
+		if (project.slug === 'frens-window-resizer') {
+			await expect(page.getByRole('link', { name: 'Add to Chrome', exact: true })).toHaveAttribute('href', resizerStoreUrl);
 		}
 		if (project.slug === 'movie-mode') {
 			await expect(page.getByRole('link', { name: 'Download MovieMode v0.3.0' })).toHaveAttribute('href', movieModeDownloadUrl);
@@ -594,6 +613,9 @@ test('Updates index publishes factual Project-linked entries in reverse chronolo
 		await page.goto(`/updates/${slug}/`);
 		await expect(page.getByRole('link', { name: projectTitle, exact: true })).toHaveAttribute('href', `/projects/${project}/`);
 		await expect(page.locator('.update-content')).not.toBeEmpty();
+		if (slug === 'frens-window-resizer-1-0-2') {
+			await expect(page.locator('.update-content').getByRole('link', { name: 'Chrome Web Store' })).toHaveAttribute('href', resizerStoreUrl);
+		}
 		if (slug === 'hydrogen-review-public-launch') {
 			await expect(page.getByRole('link', { name: 'Hydrogen Review has been retired' })).toHaveAttribute('href', '/updates/hydrogen-review-retired/');
 		}

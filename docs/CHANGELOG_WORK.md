@@ -4,7 +4,7 @@ description: Dated notes on changed files, deliverables, tooling, checks, and ve
 doc_type: work_log
 status: active
 created: 2026-07-19
-updated: 2026-12-24
+updated: 2026-12-25
 tags:
   - project-memory
   - changelog
@@ -20,6 +20,10 @@ related:
 ---
 
 # Work Changelog
+
+## 2026-12-25
+
+- Added the non-featured [Frens Window Resizer Project](https://liewcf.org/projects/frens-window-resizer/) and [1.0.2 Update](https://liewcf.org/updates/frens-window-resizer-1-0-2/). The public Chrome Web Store listed version 1.0.2 before publication; the tagged manifest confirms removal of the unnecessary windows permission. Updated catalog, release, outbound link, and responsive checks. Node 22.24.0: the full npm run check passed all seven Worker tests, Astro diagnostics, fixture checks, static build and all 41 browser tests (including 390 px and 1440 px).
 
 ## 2026-12-24
 
