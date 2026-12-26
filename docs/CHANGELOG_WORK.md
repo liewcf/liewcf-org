@@ -4,7 +4,7 @@ description: Dated notes on changed files, deliverables, tooling, checks, and ve
 doc_type: work_log
 status: active
 created: 2026-07-19
-updated: 2026-12-25
+updated: 2026-12-26
 tags:
   - project-memory
   - changelog
@@ -20,6 +20,10 @@ related:
 ---
 
 # Work Changelog
+
+## 2026-12-26
+
+- Added the non-featured [Malaysia Persona Project](https://liewcf.org/projects/malaysia-persona/) and [checkout comparison Update](https://liewcf.org/updates/malaysia-persona-page-comparison/) locally. Updated the catalog counts and browser tests. On Node 22.24.0, `npm run check` passed all seven Worker tests, Astro checks, Update fixtures, the static build and 41 browser tests. Inspected both pages at 390 px and 1440 px and verified both public GitHub links.
 
 ## 2026-12-25
 

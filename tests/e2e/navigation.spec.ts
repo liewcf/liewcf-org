@@ -93,6 +93,11 @@ const catalogProjects = [
 		summary: 'A retired Codex skill that used Gemini through Antigravity for a second code review.',
 	},
 	{
+		slug: 'malaysia-persona',
+		title: 'Malaysia Persona',
+		summary: 'Explore 150,000 synthetic Malaysian profiles from NVIDIA. Save a panel to compare two versions of a page.',
+	},
+	{
 		slug: 'movie-mode',
 		title: 'MovieMode',
 		summary: 'A macOS menu bar app that blacks out extra displays while you watch on one screen.',
@@ -115,6 +120,13 @@ const catalogProjects = [
 ];
 
 const sourcedUpdates = [
+	{
+		slug: 'malaysia-persona-page-comparison',
+		title: 'Compare two checkout pages with Malaysia Persona',
+		project: 'malaysia-persona',
+		date: 'December 26, 2026',
+		source: 'https://github.com/liewcf/malaysia-persona/blob/4ae68e2895cc509ed5359be674d9c68e1c25a196/README.md',
+	},
 	{
 		slug: 'frens-window-resizer-1-0-2',
 		title: 'Frens Window Resizer 1.0.2 removes the browsing-history warning',
@@ -491,8 +503,9 @@ test('project catalog lists published projects in order with accessible filterin
 	await expect(cards.filter({ hasText: 'Image Zoom' })).toBeVisible();
 
 	await filters.getByRole('button', { name: 'Developer Tool' }).click();
-	await expect(status).toHaveText('3 projects in Developer Tool');
+	await expect(status).toHaveText('4 projects in Developer Tool');
 	await expect(cards.filter({ hasText: 'Hydrogen Review' })).toBeVisible();
+	await expect(cards.filter({ hasText: 'Malaysia Persona' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Project Memory' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Verified Person Research' })).toBeVisible();
 
