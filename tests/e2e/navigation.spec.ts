@@ -50,6 +50,12 @@ const movieModeDownloadUrl = 'https://github.com/liewcf/movie-mode/releases/down
 
 const featuredProjects = [
 	{
+		slug: 'malaysia-persona',
+		title: 'Malaysia Persona',
+		summary: 'Explore 150,000 synthetic Malaysian profiles from NVIDIA. Save a panel to compare two versions of a page.',
+		categories: ['Developer Tool', 'Research'],
+	},
+	{
 		slug: 'youtube-watchlist-manager',
 		title: watchLaterTitle,
 		summary: 'A Chrome extension that speeds up YouTube Watch Later cleanup with checkboxes, batch removal, and watched-first sorting.',
@@ -91,11 +97,6 @@ const catalogProjects = [
 		slug: 'hydrogen-review-skill',
 		title: 'Hydrogen Review',
 		summary: 'A retired Codex skill that used Gemini through Antigravity for a second code review.',
-	},
-	{
-		slug: 'malaysia-persona',
-		title: 'Malaysia Persona',
-		summary: 'Explore 150,000 synthetic Malaysian profiles from NVIDIA. Save a panel to compare two versions of a page.',
 	},
 	{
 		slug: 'movie-mode',

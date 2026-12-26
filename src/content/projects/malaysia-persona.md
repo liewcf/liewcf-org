@@ -5,7 +5,8 @@ repositoryUrl: https://github.com/liewcf/malaysia-persona
 categories:
   - Developer Tool
   - Research
-featured: false
+featured: true
+featuredOrder: 1
 draft: false
 ---
 

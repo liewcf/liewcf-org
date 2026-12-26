@@ -23,6 +23,7 @@ related:
 
 ## 2026-12-26
 
+- Featured Malaysia Persona first on the homepage and updated the introduction to include the research tool. The other four projects keep their order. Verified the filters, WebMCP and generated Markdown with `npm run check` (seven Worker tests and 41 browser tests passed). Inspected the homepage at 390 px and 1440 px.
 - Added the non-featured [Malaysia Persona Project](https://liewcf.org/projects/malaysia-persona/) and [checkout comparison Update](https://liewcf.org/updates/malaysia-persona-page-comparison/) locally. Updated the catalog counts and browser tests. On Node 22.24.0, `npm run check` passed all seven Worker tests, Astro checks, Update fixtures, the static build and 41 browser tests. Inspected both pages at 390 px and 1440 px and verified both public GitHub links.
 
 ## 2026-12-25
