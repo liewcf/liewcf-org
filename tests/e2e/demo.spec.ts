@@ -38,6 +38,14 @@ test('First Light loads only on request and plays under simulated Pages headers'
 	const paused = Number(await time.inputValue());
 	await time.press('ArrowRight');
 	expect(Number(await time.inputValue())).toBeGreaterThan(paused);
+	// Check all controls before a denied fullscreen request can hide its button.
+	for (const width of [390, 320]) {
+		await page.setViewportSize({ width, height: 844 });
+		await page.locator('demo-player iframe').scrollIntoViewIfNeeded();
+		await expect(player.locator('#play')).toBeInViewport();
+		expect(await player.locator('html').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+	}
+	await page.setViewportSize({ width: 1280, height: 720 });
 	const fullscreen = player.locator('#fullscreen');
 	if (await fullscreen.isVisible()) {
 		await fullscreen.evaluate((el: HTMLElement) => el.ownerDocument.addEventListener('fullscreenerror', () => {
@@ -58,10 +66,6 @@ test('First Light loads only on request and plays under simulated Pages headers'
 	await expect(player.getByRole('dialog')).toBeVisible();
 	await expect(player.locator('#models a')).toHaveCount(10);
 	await player.getByRole('button', { name: 'Close credits' }).click();
-	await page.setViewportSize({ width: 390, height: 844 });
-	await page.locator('demo-player iframe').scrollIntoViewIfNeeded();
-	await expect(player.locator('#play')).toBeInViewport();
-	expect(await player.locator('html').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });
 
 test('a failed model restores the poster and retry button', async ({ page }) => {

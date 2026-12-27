@@ -16,7 +16,7 @@
    status.textContent='Could not load the scene. Check WebGL 2 and the local models.'
 --- a/src/style.css
 +++ b/src/style.css
-@@ -58,3 +58,12 @@
+@@ -58,3 +58,13 @@
    header { display: none }
    footer { height: 53px }
  }
@@ -29,6 +29,7 @@
 +  .duration { display: none }
 +  footer { padding-inline: 6px; gap: 2px }
 +}
++footer { min-width: 0 }
 --- a/src/models.ts
 +++ b/src/models.ts
 @@ -1,6 +1,5 @@
