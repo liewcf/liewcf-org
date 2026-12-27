@@ -1069,6 +1069,7 @@ demo-player {
 }
 
 demo-player button {
+	display: block;
 	position: relative;
 	z-index: 1;
 	width: 100%;
@@ -1082,10 +1083,6 @@ demo-player button {
 
 demo-player img {
 	width: 100%;
-}
-
-demo-player button img {
-	filter: brightness(.75);
 }
 
 demo-player button span {
@@ -1104,18 +1101,30 @@ demo-player button:is(:hover, :focus-visible) span {
 	background: #ffcb8e;
 }
 
+/* Keep the poster in flow so the frame never changes the page height. */
 demo-player iframe {
-	display: block;
+	position: absolute;
+	inset: 0;
 	width: 100%;
-	aspect-ratio: 16 / 10;
-	min-height: 300px;
+	height: 100%;
 	border: 0;
 }
 
-demo-player iframe[inert] {
-	position: absolute;
-	inset: 0;
-	visibility: hidden;
+demo-player button[inert] {
+	opacity: 0;
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	demo-player button[inert] {
+		transition: opacity 240ms ease-out;
+	}
+}
+
+/* Match the title and controls around First Light's opening frame. */
+demo-player[src="/demos/first-light/"] button {
+	padding: 44px 0 54px;
+	background: #121311;
 }
 
 demo-player [role="status"]:not(:empty) {

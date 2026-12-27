@@ -43,6 +43,8 @@ test('First Light loads only on request and plays under simulated Pages headers'
 		await page.setViewportSize({ width, height: 844 });
 		await page.locator('demo-player iframe').scrollIntoViewIfNeeded();
 		await expect(player.locator('#play')).toBeInViewport();
+		const bounds = await page.locator('demo-player').boundingBox();
+		expect((await player.locator('canvas').boundingBox())!.width).toBeGreaterThanOrEqual(bounds!.width - 1);
 		expect(await player.locator('html').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 	}
 	await page.setViewportSize({ width: 1280, height: 720 });
@@ -117,8 +119,35 @@ test('SimReady project plays First Light on demand and keeps its Update link', a
 	await expect(player.getByRole('button', { name: 'Play demo — First Light' })).toBeVisible();
 	await expect(page.locator('.update-timeline a').first()).toHaveAttribute('href', update);
 	expect(requests).toEqual([]);
+	await player.scrollIntoViewIfNeeded();
+	const poster = await player.boundingBox();
+	const image = await player.locator('img').boundingBox();
 	await player.getByRole('button').click();
 	const frame = player.frameLocator('iframe');
 	await expect(frame.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 20000 });
 	await expect.poll(() => frame.locator('#time').inputValue()).not.toBe('0');
+	await frame.locator('#play').click();
+	const canvas = await frame.locator('canvas').boundingBox();
+	expect(Math.abs(canvas!.width - image!.width)).toBeLessThan(1);
+	expect(Math.abs(canvas!.height - image!.height)).toBeLessThan(1);
+	expect(Math.abs(canvas!.y - image!.y)).toBeLessThan(1);
+	expect((await player.boundingBox())!.height).toBeCloseTo(poster!.height, 0);
+});
+
+test('the poster stays in place while the first frame loads', async ({ page }) => {
+	await page.route('**/models/kettle.glb', async route => {
+		const poster = page.locator('demo-player img');
+		await expect(poster).toBeVisible();
+		await expect(page.locator('demo-player button')).toHaveCSS('opacity', '1');
+		await expect(page.locator('demo-player iframe')).toHaveAttribute('inert', '');
+		await route.continue();
+	});
+	await page.goto(update);
+	const player = page.locator('demo-player');
+	await player.scrollIntoViewIfNeeded();
+	const height = (await player.boundingBox())!.height;
+	await player.getByRole('button').click();
+	await expect(player.locator('button')).toHaveCSS('opacity', '0', { timeout: 20000 });
+	expect((await player.boundingBox())!.height).toBeCloseTo(height, 0);
+	await expect(player.locator('iframe')).not.toHaveAttribute('inert', '');
 });

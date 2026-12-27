@@ -28,7 +28,7 @@ for (const player of document.querySelectorAll('demo-player')) {
 		function failed() {
 			clearTimeout(timeout);
 			frame.remove();
-			button.hidden = false;
+			button.inert = false;
 			button.removeAttribute('aria-disabled');
 			label.textContent = '↻  Retry demo';
 			button.setAttribute('aria-label', 'Retry demo — ' + player.title);
@@ -37,11 +37,14 @@ for (const player of document.querySelectorAll('demo-player')) {
 
 		function ready() {
 			clearTimeout(timeout);
-			const focused = document.activeElement === button;
-			frame.inert = false;
-			button.hidden = true;
-			status.textContent = '';
-			if (focused) frame.focus();
+			// Let the frame paint underneath the poster before revealing it.
+			requestAnimationFrame(() => requestAnimationFrame(() => {
+				if (!frame.isConnected) return;
+				frame.inert = false;
+				if (document.activeElement === button) frame.focus({ preventScroll: true });
+				button.inert = true;
+				status.textContent = '';
+			}));
 		}
 
 		const timeout = setTimeout(failed, 45000);

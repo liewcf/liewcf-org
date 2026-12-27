@@ -646,7 +646,7 @@ test('Updates index publishes factual Project-linked entries in reverse chronolo
 		}
 		if (slug === 'simready-glb-tools-first-light') {
 			const still = page.locator('.update-content img');
-			await expect(still).toHaveAttribute('src', '/uploads/simready-glb-tools/first-light.webp');
+			await expect(still).toHaveAttribute('src', '/uploads/simready-glb-tools/first-light-opening.webp');
 			await expect(still).toHaveJSProperty('naturalWidth', 1440);
 		}
 		if (slug === 'hydrogen-review-public-launch') {

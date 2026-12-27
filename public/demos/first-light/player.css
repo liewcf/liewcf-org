@@ -1,0 +1,19 @@
+/* Fit the scene to the available width with 98px reserved for the two bars. */
+html:not(:fullscreen):not(.capture) main {
+	width: min(100vw, calc((100svh - 98px) * 16 / 9));
+}
+
+html:not(:fullscreen):not(.capture) header {
+	display: flex;
+	height: 44px;
+	padding-inline: 12px;
+}
+
+html:not(:fullscreen) h1 {
+	font-size: 22px;
+}
+
+html:not(:fullscreen) footer {
+	height: 54px;
+	padding-inline: 10px;
+}
