@@ -4,7 +4,7 @@ description: Important project, product, technical, process, or content decision
 doc_type: decision_log
 status: active
 created: 2026-07-19
-updated: 2026-12-24
+updated: 2026-12-27
 tags:
   - project-memory
   - decisions
@@ -19,6 +19,10 @@ related:
 ---
 
 # Decisions
+
+## 2026-12-27
+
+- Load trusted demo players only on activation. Keep the linked poster for readers without JavaScript and allow framing only on the relevant player paths. First Light uses the standard WebP-textured orange half because the KTX2 decoder requires dynamic JavaScript evaluation. The ten web models total 3,340,844 bytes. The site's build needs no Three.js dependency.
 
 ## 2026-12-24
 

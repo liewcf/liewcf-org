@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>First Light — A SimReady still life in motion</title>
+  <link rel="icon" href="data:," />
+  <script type="module" crossorigin src="./assets/index-B9CUS0pP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CjRqLWTw.css">
+</head>
+<body>
+  <main>
+    <header>
+      <svg class="sun" width="38" height="30" viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 22h34M8 27h22M10 22a9 9 0 0 1 18 0M19 2v7m-9-5 3 6m-10 1 6 4M28 4l-3 6m10 1-6 4"/>
+      </svg>
+      <h1>First Light</h1>
+      <button id="credits">Credits <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></button>
+    </header>
+    <div class="frame">
+      <canvas aria-label="A brass kettle pours tea beside fresh pastries and fruit in morning sunlight"></canvas>
+      <div id="status" role="status">Preparing the table…</div>
+    </div>
+    <footer>
+      <button id="play" aria-label="Play" title="Play or pause (Space)" disabled>
+        <svg class="start" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/></svg>
+        <svg class="stop" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg>
+      </button>
+      <button id="restart" aria-label="Restart" title="Restart (Home)"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1.2 7"/></svg></button>
+      <output id="current">00:00</output>
+      <input type="range" id="time" min="0" max="15" step="0.001" value="0" aria-label="Playback position">
+      <span class="duration">00:15</span>
+      <button id="loop" title="Loop" aria-label="Loop" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M3 12V9a3 3 0 0 1 3-3h14l-3-3m0 6 3-3M21 12v3a3 3 0 0 1-3 3H4l3 3m0-6-3 3"/></svg>
+      </button>
+      <button id="fullscreen" title="Fullscreen (F)" aria-label="Fullscreen">
+        <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      </button>
+    </footer>
+  </main>
+  <dialog aria-labelledby="creditsTitle">
+    <button id="close" aria-label="Close credits"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <h2 id="creditsTitle">First Light</h2>
+    <p>Original models by <a href="https://huggingface.co/datasets/nvidia/simready-assets">NVIDIA SimReady</a>. GLB conversion and optimisation by <a href="https://huggingface.co/datasets/codepawl/simready-glb">CodePawl</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p>Staged and animated in Three.js with a new ceramic glaze, adjusted materials, repeated fruit, tea, steam, linen and a timber tabletop.</p>
+    <ul id="models"></ul>
+    <a class="download" download="First-Light-credits.md" href="./credits.md">Save asset credits ↓</a>
+  </dialog>
+</body>
+</html>

@@ -1057,3 +1057,73 @@ h1 {
 #contact-confirmation p {
 	margin: 0.5rem 0 1.25rem;
 }
+
+demo-player {
+	display: block;
+	position: relative;
+	max-width: 760px;
+	margin-bottom: 24px;
+	background: #121311;
+	color: white;
+	isolation: isolate;
+}
+
+demo-player button {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+demo-player img {
+	width: 100%;
+}
+
+demo-player button img {
+	filter: brightness(.75);
+}
+
+demo-player button span {
+	position: absolute;
+	inset: 50% auto auto 50%;
+	transform: translate(-50%, -50%);
+	padding: 12px 22px;
+	border-radius: 99px;
+	background: white;
+	color: #18181b;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+demo-player button:is(:hover, :focus-visible) span {
+	background: #ffcb8e;
+}
+
+demo-player iframe {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	min-height: 300px;
+	border: 0;
+}
+
+demo-player iframe[inert] {
+	position: absolute;
+	inset: 0;
+	visibility: hidden;
+}
+
+demo-player [role="status"]:not(:empty) {
+	display: block;
+	padding: 10px 16px;
+}
+
+demo-player button[aria-disabled] + [role="status"] {
+	position: absolute;
+	clip-path: inset(50%);
+}

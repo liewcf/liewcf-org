@@ -1,0 +1,119 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -122,8 +122,13 @@
+   })
+   document.addEventListener('visibilitychange',()=>{ if (document.hidden) pause() })
+   window.addEventListener('resize',resize)
++  if (window.frameElement) {
++    window.frameElement.dispatchEvent(new Event('demo-ready'))
++    toggle()
++  }
+ }
+ boot().catch(e=>{
++  window.frameElement?.dispatchEvent(new Event('demo-error'))
+   console.error(e)
+   status.hidden=false
+   status.textContent='Could not load the scene. Check WebGL 2 and the local models.'
+--- a/src/style.css
++++ b/src/style.css
+@@ -58,3 +58,12 @@
+   header { display: none }
+   footer { height: 53px }
+ }
++@media (max-height: 420px) {
++  html:not(:fullscreen) header { display: flex; height: 44px }
++  html:not(:fullscreen) main { width: min(100vw, calc((100svh - 98px) * 16 / 9)) }
++  h1 { font-size: 22px }
++}
++@media (max-width: 359px) {
++  .duration { display: none }
++  footer { padding-inline: 6px; gap: 2px }
++}
+--- a/src/models.ts
++++ b/src/models.ts
+@@ -1,6 +1,5 @@
+ import * as T from 'three'
+ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+-import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
+ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+ import sources from '../assets.json'
+
+@@ -11,40 +10,35 @@
+ export async function loadModels(renderer: T.WebGLRenderer) {
+   const manager = new T.LoadingManager()
+   manager.setURLModifier(url => window.embedded?.[url] ?? url)
+-  const ktx2 = new KTX2Loader(manager).setTranscoderPath('./basis/').setWorkerLimit(1).detectSupport(renderer)
+-  const loader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx2)
++  const loader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder)
+   const models = {} as Record<keyof typeof sources, T.Group>
+-  try {
+-    await Promise.all((Object.keys(sources) as (keyof typeof sources)[]).map(async name => {
+-      const { scene } = await loader.loadAsync(`./models/${name}.glb`)
+-      scene.name = name
+-      scene.traverse(mesh => {
+-        if (!(mesh instanceof T.Mesh)) return
+-        mesh.castShadow = mesh.receiveShadow = true
+-        const m = mesh.material as T.MeshStandardMaterial
+-        m.map && (m.map.anisotropy = 4)
+-        m.shadowSide = T.FrontSide
+-        if (name === 'cup') mesh.material = glaze()
+-        if (name === 'kettle') {
+-          m.roughness = .82
+-          m.onBeforeCompile = shader => {
+-            shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', `
+-              #include <roughnessmap_fragment>
+-              vec2 xy = vMapUv * vec2(310., 2900.);
+-              float patina = fract(sin(dot(floor(xy),vec2(32.423,91.765)))*5291.);
+-              roughnessFactor *= .89 + .22 * patina;
+-            `)
+-          }
+-          m.envMapIntensity = 1.35
++  await Promise.all((Object.keys(sources) as (keyof typeof sources)[]).map(async name => {
++    const { scene } = await loader.loadAsync(`./models/${name}.glb`)
++    scene.name = name
++    scene.traverse(mesh => {
++      if (!(mesh instanceof T.Mesh)) return
++      mesh.castShadow = mesh.receiveShadow = true
++      const m = mesh.material as T.MeshStandardMaterial
++      m.map && (m.map.anisotropy = 4)
++      m.shadowSide = T.FrontSide
++      if (name === 'cup') mesh.material = glaze()
++      if (name === 'kettle') {
++        m.roughness = .82
++        m.onBeforeCompile = shader => {
++          shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', `
++            #include <roughnessmap_fragment>
++            vec2 xy = vMapUv * vec2(310., 2900.);
++            float patina = fract(sin(dot(floor(xy),vec2(32.423,91.765)))*5291.);
++            roughnessFactor *= .89 + .22 * patina;
++          `)
+         }
+-        if (name === 'spoon') m.envMapIntensity = 1.6
+-        if (name === 'berry' || name === 'half') m.roughness = 0.78
+-      })
+-      models[name] = scene
+-    }))
+-  } finally {
+-    ktx2.dispose()
+-  }
++        m.envMapIntensity = 1.35
++      }
++      if (name === 'spoon') m.envMapIntensity = 1.6
++      if (name === 'berry' || name === 'half') m.roughness = 0.78
++    })
++    models[name] = scene
++  }))
+   return models
+ }
+
+--- a/assets.json
++++ b/assets.json
+@@ -6,7 +6,7 @@
+   "crescent": ["food_prepared_croissant_b01", "glb"],
+   "pastry": ["food_prepared_croissant_c01", "glb"],
+   "berry": ["food_produce_strawberry_a01", "glb"],
+-  "half": ["food_produce_orange_b01", "glb_ktx2"],
++  "half": ["food_produce_orange_b01", "glb"],
+   "orange": ["food_produce_orange_d01", "glb"],
+   "grapes": ["food_produce_grape_a01", "glb"]
+ }

@@ -67,4 +67,5 @@ const description = update.data.summary;
 
 		<p class="case-study-back"><a href="/updates/">Back to all Updates</a></p>
 	</article>
+	{update.body?.includes('<demo-player') && <script is:inline src="/demo-player.js" defer></script>}
 </SiteLayout>

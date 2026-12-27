@@ -6,12 +6,14 @@ draft: false
 project: simready-glb-tools
 ---
 
-Yes. The three GLB files add up to 0.85 MB. With the fruit and the rest of the breakfast spread, all ten models total 3.55 MB.
+Yes. The three GLB files add up to 0.85 MB. With the fruit and the rest of the breakfast spread, all ten models in this web version total 3.34 MB.
 
-<p><a href="https://github.com/liewcf/simready-glb-tools/blob/73e821dc818744270e7765df4ee04c4d795bd7bd/README.md#run-the-threejs-demo" aria-label="See how to run First Light on GitHub"><img src="/uploads/simready-glb-tools/first-light.webp" width="1440" height="900" alt="First Light screenshot. A brass kettle pours tea into a turquoise mug beside a croissant and fresh fruit."></a></p>
+<demo-player src="/demos/first-light/" title="First Light" wait-for-ready>
+  <a href="https://github.com/liewcf/simready-glb-tools/blob/73e821dc818744270e7765df4ee04c4d795bd7bd/README.md#run-the-threejs-demo" aria-label="See how to run First Light on GitHub"><img src="/uploads/simready-glb-tools/first-light.webp" width="1440" height="900" alt="First Light screenshot. A brass kettle pours tea into a turquoise mug beside a croissant and fresh fruit."></a>
+</demo-player>
 
 With SimReady GLB Tools, you can preview the models and check their file sizes before downloading them. Three.js handles the morning light, the steam and the tea pouring into the mug.
 
-[Run the 15-second First Light demo](https://github.com/liewcf/simready-glb-tools/blob/73e821dc818744270e7765df4ee04c4d795bd7bd/README.md#run-the-threejs-demo) on your computer. Once built, it plays offline.
+You can also [run the 15-second demo offline](https://github.com/liewcf/simready-glb-tools/blob/73e821dc818744270e7765df4ee04c4d795bd7bd/README.md#run-the-threejs-demo).
 
-Models by NVIDIA SimReady, converted to GLB by CodePawl. [Scene credits and changes](https://github.com/liewcf/simready-glb-tools/blob/73e821dc818744270e7765df4ee04c4d795bd7bd/docs/credits.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Models by NVIDIA SimReady, converted to GLB by CodePawl. [Scene credits and changes](/demos/first-light/credits.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
