@@ -106,3 +106,19 @@ test('a second static demo loads independently without a custom ready event', as
 	await expect(page.getByRole('button', { name: 'Play demo — First Light' })).toBeVisible();
 	await expect(page.locator('iframe')).toHaveCount(1);
 });
+
+test('SimReady project plays First Light on demand and keeps its Update link', async ({ page }) => {
+	const requests: string[] = [];
+	page.on('request', request => {
+		if (request.url().includes(demo)) requests.push(request.url());
+	});
+	await page.goto('/projects/simready-glb-tools/');
+	const player = page.locator('.case-study-content demo-player');
+	await expect(player.getByRole('button', { name: 'Play demo — First Light' })).toBeVisible();
+	await expect(page.locator('.update-timeline a').first()).toHaveAttribute('href', update);
+	expect(requests).toEqual([]);
+	await player.getByRole('button').click();
+	const frame = player.frameLocator('iframe');
+	await expect(frame.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 20000 });
+	await expect.poll(() => frame.locator('#time').inputValue()).not.toBe('0');
+});

@@ -91,4 +91,5 @@ const chromeStore = project.data.liveUrl?.startsWith('https://chromewebstore.goo
 
 		<p class="case-study-back"><a href="/projects/">Back to all Projects</a></p>
 	</article>
+	{project.body?.includes('<demo-player') && <script is:inline src="/demo-player.js" defer></script>}
 </SiteLayout>

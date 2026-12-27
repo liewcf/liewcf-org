@@ -23,6 +23,7 @@ related:
 
 ## 2026-12-27
 
+- Added the shared First Light embed after the breakfast example on the SimReady GLB Tools Project page locally. Only the Project and Update containing the embed load its script. Verified the new playback test failed before the change, then all seven Worker and 46 browser tests passed. Inspected the desktop poster and phone playback at 1440 and 390 px.
 - Published the embed at `9946a0a`. Verified the live homepage link, scoped headers, deferred model downloads, playback, seeking and credits. The controls overflowed by 18 px at a 390 px viewport with fullscreen available. Set the player footer minimum width to zero and moved phone checks ahead of fullscreen activation. The regression failed before the fix and passed at 320 and 390 px afterward.
 - Added a reusable click-to-load player for Updates and a self-hosted First Light build with model credits, a source patch and a scoped Pages policy. Verified the local desktop and mobile layouts, playback under simulated headers, recovery, no-JavaScript link and a second demo fixture. All seven Worker and 45 browser tests passed. Rechecked Astro diagnostics after excluding the prebuilt player assets from TypeScript. Live headers and playback await publication.
 - Added the First Light Update locally with a WebP screenshot, demo instructions and model credits from SimReady GLB Tools commit `73e821d`. All seven Worker and 41 browser tests passed. After linking the screenshot, rebuilt and reran four affected tests successfully. Inspected the Update at 390 px and 1440 px.
