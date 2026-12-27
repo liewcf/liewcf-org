@@ -7,7 +7,7 @@ categories:
   - Email
   - Plugin
 featured: true
-featuredOrder: 3
+featuredOrder: 4
 draft: false
 status: Maintained
 ---

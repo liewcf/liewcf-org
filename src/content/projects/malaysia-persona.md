@@ -6,7 +6,7 @@ categories:
   - Developer Tool
   - Research
 featured: true
-featuredOrder: 1
+featuredOrder: 2
 draft: false
 ---
 

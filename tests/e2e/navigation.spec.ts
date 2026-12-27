@@ -50,6 +50,12 @@ const movieModeDownloadUrl = 'https://github.com/liewcf/movie-mode/releases/down
 
 const featuredProjects = [
 	{
+		slug: 'simready-glb-tools',
+		title: 'SimReady GLB Tools',
+		summary: 'Search and preview NVIDIA SimReady 3D models for Three.js. Download only the GLB files you need and generate credits.',
+		categories: ['Developer Tool', '3D'],
+	},
+	{
 		slug: 'malaysia-persona',
 		title: 'Malaysia Persona',
 		summary: 'Explore 150,000 synthetic Malaysian profiles from NVIDIA. Save a panel to compare two versions of a page.',
@@ -504,7 +510,8 @@ test('project catalog lists published projects in order with accessible filterin
 	await expect(cards.filter({ hasText: 'Image Zoom' })).toBeVisible();
 
 	await filters.getByRole('button', { name: 'Developer Tool' }).click();
-	await expect(status).toHaveText('4 projects in Developer Tool');
+	await expect(status).toHaveText('5 projects in Developer Tool');
+	await expect(cards.filter({ hasText: 'SimReady GLB Tools' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Hydrogen Review' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Malaysia Persona' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Project Memory' })).toBeVisible();
@@ -557,7 +564,7 @@ test('published project details are canonical case studies with factual Updates 
 		const expectedUpdates = publishedUpdates.filter((update) => update.project === project.slug);
 		await expect(page.locator('.update-timeline').getByRole('link')).toHaveText(expectedUpdates.map(({ title }) => title));
 		for (const { title } of expectedUpdates) await expect(page.getByRole('link', { name: title, exact: true })).toBeVisible();
-		await expect(page.getByText('No Updates have been published for this Project yet.')).toHaveCount(0);
+		await expect(page.getByText('No Updates have been published for this Project yet.')).toHaveCount(expectedUpdates.length === 0 ? 1 : 0);
 	}
 
 	for (const slug of ['verified-person-research', 'auto-tomato']) {

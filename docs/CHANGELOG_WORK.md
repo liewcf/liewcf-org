@@ -4,7 +4,7 @@ description: Dated notes on changed files, deliverables, tooling, checks, and ve
 doc_type: work_log
 status: active
 created: 2026-07-19
-updated: 2026-12-26
+updated: 2026-12-27
 tags:
   - project-memory
   - changelog
@@ -20,6 +20,10 @@ related:
 ---
 
 # Work Changelog
+
+## 2026-12-27
+
+- Added SimReady GLB Tools first in Selected projects and the catalog, preserving the other five featured projects. Updated filter tests and checked the empty timeline for projects without Updates. Node 22 `npm run check` passed seven Worker tests and 41 browser tests. Verified the 3D filter, homepage card and project page locally at 390 px and 1440 px.
 
 ## 2026-12-26
 
