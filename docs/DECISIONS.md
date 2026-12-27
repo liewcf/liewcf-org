@@ -22,6 +22,8 @@ related:
 
 ## 2026-12-27
 
+- Version local CSS and JavaScript URLs with the first 16 hex digits of each file’s SHA-256 digest. A returning browser reused a 31-day cached stylesheet with no player rules even after a normal reload. Content versions preserve caching for unchanged files and keep the original public paths available.
+
 - Load trusted demo players only on activation. Keep the linked poster for readers without JavaScript and allow framing only on the relevant player paths. First Light uses the standard WebP-textured orange half because the KTX2 decoder requires dynamic JavaScript evaluation. The ten web models total 3,340,844 bytes. The site's build needs no Three.js dependency.
 
 ## 2026-12-24

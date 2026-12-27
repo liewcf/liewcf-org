@@ -1,3 +1,7 @@
+---
+import { assetUrl } from '../../lib/asset-url';
+---
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,9 +9,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>First Light — A SimReady still life in motion</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-B9CUS0pP.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-8b7e852dbc.css">
-  <link rel="stylesheet" href="./player.css">
+  <script is:inline type="module" crossorigin="anonymous" src={assetUrl('/demos/first-light/assets/index-B9CUS0pP.js')}></script>
+  <link rel="stylesheet" crossorigin="anonymous" href={assetUrl('/demos/first-light/assets/index-8b7e852dbc.css')}>
+  <link rel="stylesheet" href={assetUrl('/demos/first-light/player.css')}>
 </head>
 <body>
   <main>

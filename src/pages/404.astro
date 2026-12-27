@@ -1,3 +1,7 @@
+---
+import { assetUrl } from '../lib/asset-url';
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -6,7 +10,7 @@
 		<meta name="robots" content="noindex">
 		<title>Page not found | Liew CheonFong</title>
 		<link rel="canonical" href="https://liewcf.org/404.html">
-		<link rel="stylesheet" href="/styles.css">
+		<link rel="stylesheet" href={assetUrl('/styles.css')}>
 	</head>
 	<body>
 		<main class="page-shell">

@@ -10,7 +10,7 @@ const fixture = await mkdtemp(resolve(scratch, 'fixtures-'));
 const output = (path) => readFile(resolve(fixture, 'dist', path), 'utf8');
 
 try {
-	for (const path of ['src', 'astro.config.mjs', 'package.json', 'tsconfig.json', 'tests/fixtures/updates']) {
+	for (const path of ['src', 'public', 'astro.config.mjs', 'package.json', 'tsconfig.json', 'tests/fixtures/updates']) {
 		await cp(resolve(root, path), resolve(fixture, path), { recursive: true });
 	}
 	await cp(resolve(root, 'tests/fixtures/updates/published-valid.md'),
