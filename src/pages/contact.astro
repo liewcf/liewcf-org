@@ -1,5 +1,4 @@
 ---
-import { assetUrl } from '../lib/asset-url';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
@@ -26,5 +25,5 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 			<a href="/contact/">Write another message</a>
 		</div>
 	</section>
-	<script is:inline src={assetUrl('/contact.js')} defer></script>
+	<script is:inline src="/contact.js" defer></script>
 </SiteLayout>

@@ -1,5 +1,4 @@
 ---
-import { assetUrl } from '../../lib/asset-url';
 import { render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import {
@@ -68,5 +67,5 @@ const description = update.data.summary;
 
 		<p class="case-study-back"><a href="/updates/">Back to all Updates</a></p>
 	</article>
-	{update.body?.includes('<demo-player') && <script is:inline src={assetUrl('/demo-player.js')} defer></script>}
+	{update.body?.includes('<demo-player') && <script is:inline src="/demo-player.js" defer></script>}
 </SiteLayout>

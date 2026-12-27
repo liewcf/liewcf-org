@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { cp, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
@@ -17,9 +18,25 @@ try {
 		resolve(fixture, 'src/content/updates/acceptance-fixture.md'), { force: false, errorOnExist: true });
 	await cp(resolve(root, 'tests/properties/catalog.ts'), resolve(fixture, 'src/pages/catalog-check.json.ts'),
 		{ force: false, errorOnExist: true });
+	// Simulate a future static demo with no Astro imports or version helpers.
+	const demo = resolve(fixture, 'public/demos/asset-fixture');
+	await mkdir(demo);
+	await writeFile(resolve(demo, 'theme.css'), 'body { color: teal }');
+	await writeFile(resolve(demo, 'app.js'), 'console.log("fixture")');
+	await writeFile(resolve(demo, 'index.html'), `<link rel="stylesheet" href="./theme.css?mode=dark&amp;v=old#theme">
+<script src="/demos/asset-fixture/app.js"></script>
+<script src="https://example.org/vendor.js"></script>
+<script>const sample = '<script src="/missing.js">';</script>`);
 	execFileSync(process.execPath, [resolve(root, 'node_modules/astro/bin/astro.mjs'), 'build'], {
 		cwd: fixture, stdio: 'inherit',
 	});
+
+	const page = await output('demos/asset-fixture/index.html');
+	const version = async (file) => createHash('sha256').update(await output('demos/asset-fixture/' + file)).digest('hex').slice(0, 16);
+	assert.ok(page.includes(`./theme.css?mode=dark&amp;v=${await version('theme.css')}#theme`));
+	assert.ok(page.includes(`/demos/asset-fixture/app.js?v=${await version('app.js')}`));
+	assert.ok(page.includes('src="https://example.org/vendor.js"'));
+	assert.ok(page.includes('src="/missing.js"'));
 
 	assert.equal(await output('catalog-check.json'), 'passed');
 	const detail = await output('updates/acceptance-fixture/index.html');

@@ -1,5 +1,4 @@
 ---
-import { assetUrl } from '../../lib/asset-url';
 import { render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import UpdateTimeline from '../../components/UpdateTimeline.astro';
@@ -92,5 +91,5 @@ const chromeStore = project.data.liveUrl?.startsWith('https://chromewebstore.goo
 
 		<p class="case-study-back"><a href="/projects/">Back to all Projects</a></p>
 	</article>
-	{project.body?.includes('<demo-player') && <script is:inline src={assetUrl('/demo-player.js')} defer></script>}
+	{project.body?.includes('<demo-player') && <script is:inline src="/demo-player.js" defer></script>}
 </SiteLayout>

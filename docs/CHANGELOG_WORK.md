@@ -23,6 +23,7 @@ related:
 
 ## 2026-12-27
 
+- Replaced manual assetUrl calls with automatic HTML asset versioning at build time. The new static demo fixture failed before the change and passed afterward. All seven Worker and 48 browser tests passed unchanged. Verified all six existing asset URLs stayed stable and edits to fixture CSS and module JavaScript changed only the corresponding versions.
 - Added content versions to all six local CSS and JavaScript URLs, including the First Light shell now rendered by Astro. Verified the new check failed on unversioned HTML, then seven Worker and 48 browser tests passed. Two temporary rebuilds confirmed that only edited files changed versions.
 - Fixed the First Light transition locally on the Project and Update. The live 760 px poster shrank to a 571 px canvas. Both now use the same 760 × 427.5 px opening shot locally. The poster stays visible while the frame renders. Verified the sizing regression failed before the fix, inspected desktop and mobile, and passed seven Worker and 47 browser tests.
 - Added the shared First Light embed after the breakfast example on the SimReady GLB Tools Project page locally. Only the Project and Update containing the embed load its script. Verified the new playback test failed before the change, then all seven Worker and 46 browser tests passed. Inspected the desktop poster and phone playback at 1440 and 390 px.
