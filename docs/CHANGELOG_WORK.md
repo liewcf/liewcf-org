@@ -23,6 +23,7 @@ related:
 
 ## 2026-12-27
 
+- Added the First Light Update locally with a WebP screenshot, demo instructions and model credits from SimReady GLB Tools commit `73e821d`. All seven Worker and 41 browser tests passed. After linking the screenshot, rebuilt and reran four affected tests successfully. Inspected the Update at 390 px and 1440 px.
 - Added SimReady GLB Tools first in Selected projects and the catalog, preserving the other five featured projects. Updated filter tests and checked the empty timeline for projects without Updates. Node 22 `npm run check` passed seven Worker tests and 41 browser tests. Verified the 3D filter, homepage card and project page locally at 390 px and 1440 px.
 
 ## 2026-12-26

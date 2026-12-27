@@ -128,6 +128,13 @@ const catalogProjects = [
 
 const sourcedUpdates = [
 	{
+		slug: 'simready-glb-tools-first-light',
+		title: 'First Light, a Three.js demo with SimReady GLB Tools',
+		project: 'simready-glb-tools',
+		date: 'December 27, 2026',
+		source: 'https://github.com/liewcf/simready-glb-tools/blob/73e821dc818744270e7765df4ee04c4d795bd7bd/README.md#run-the-threejs-demo',
+	},
+	{
 		slug: 'malaysia-persona-page-comparison',
 		title: 'Compare two checkout pages with Malaysia Persona',
 		project: 'malaysia-persona',
@@ -636,6 +643,11 @@ test('Updates index publishes factual Project-linked entries in reverse chronolo
 		await expect(page.locator('.update-content')).not.toBeEmpty();
 		if (slug === 'frens-window-resizer-1-0-2') {
 			await expect(page.locator('.update-content').getByRole('link', { name: 'Chrome Web Store' })).toHaveAttribute('href', resizerStoreUrl);
+		}
+		if (slug === 'simready-glb-tools-first-light') {
+			const still = page.locator('.update-content img');
+			await expect(still).toHaveAttribute('src', '/uploads/simready-glb-tools/first-light.webp');
+			await expect(still).toHaveJSProperty('naturalWidth', 1440);
 		}
 		if (slug === 'hydrogen-review-public-launch') {
 			await expect(page.getByRole('link', { name: 'Hydrogen Review has been retired' })).toHaveAttribute('href', '/updates/hydrogen-review-retired/');
