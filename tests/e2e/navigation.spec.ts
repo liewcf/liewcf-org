@@ -4,6 +4,11 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { projectLiveUrl } from '../../src/lib/project-schema';
 
+async function publishedAsset(path: string) {
+	const bytes = await readFile('dist' + new URL(path, 'https://liewcf.org').pathname);
+	return `${path}?v=${createHash('sha256').update(bytes).digest('hex').slice(0, 16)}`;
+}
+
 type WebMcpTool = {
 	name: string;
 	annotations: { readOnlyHint: boolean };
@@ -599,7 +604,7 @@ test('published project details are canonical case studies with factual Updates 
 
 test('Image Zoom offers a direct install and an on-demand video from the launch update', async ({ page }) => {
 	const store = 'https://chromewebstore.google.com/detail/lkegbkodpcgmeaphnkmfcbdmdbnnaini';
-	const cover = 'https://liewcf.org/uploads/imagezoom/monarch-zoom-social.jpg';
+	const cover = await publishedAsset('https://liewcf.org/uploads/imagezoom/monarch-zoom-social.jpg');
 	const response = await page.goto('/updates/imagezoom-0-2-0/');
 	expect(response?.status()).toBe(200);
 	await expect(page.getByRole('link', { name: 'Add to Chrome', exact: true })).toHaveAttribute('href', store);
@@ -613,8 +618,9 @@ test('Image Zoom offers a direct install and an on-demand video from the launch 
 	await expect(player).toHaveAttribute('preload', 'none');
 	await expect(player).toHaveJSProperty('controls', true);
 	await expect(player).toHaveJSProperty('autoplay', false);
-	await expect(player).toHaveAttribute('src', '/uploads/imagezoom/image-zoom-0.2.0.mp4');
-	await expect(player.locator('track[kind="captions"][srclang="en"]')).toHaveAttribute('src', '/uploads/imagezoom/image-zoom-en.vtt');
+	await expect(player).toHaveAttribute('poster', await publishedAsset('/uploads/imagezoom/timetable.jpg'));
+	await expect(player).toHaveAttribute('src', await publishedAsset('/uploads/imagezoom/image-zoom-0.2.0.mp4'));
+	await expect(player.locator('track[kind="captions"][srclang="en"]')).toHaveAttribute('src', await publishedAsset('/uploads/imagezoom/image-zoom-en.vtt'));
 	await expect(page.getByRole('link', { name: 'add Image Zoom to Chrome', exact: true })).toHaveAttribute('href', store);
 });
 
@@ -646,7 +652,7 @@ test('Updates index publishes factual Project-linked entries in reverse chronolo
 		}
 		if (slug === 'simready-glb-tools-first-light') {
 			const still = page.locator('.update-content img');
-			await expect(still).toHaveAttribute('src', '/uploads/simready-glb-tools/first-light-opening.webp');
+			await expect(still).toHaveAttribute('src', await publishedAsset('/uploads/simready-glb-tools/first-light-opening.webp'));
 			await expect(still).toHaveJSProperty('naturalWidth', 1440);
 		}
 		if (slug === 'hydrogen-review-public-launch') {
@@ -763,8 +769,8 @@ test('static profile page loads with key content and links', async ({ page }) =>
 	await expect(portrait).toHaveAttribute('height', /^[1-9]\d*$/);
 	await expect(portrait).toHaveAttribute('fetchpriority', 'high');
 	await expect(portrait).toHaveAttribute('decoding', 'async');
-	await expect(page.locator('source[type="image/avif"]')).toHaveAttribute('srcset', '/assets/liewcf-profile.avif');
-	await expect(page.locator('source[type="image/webp"]')).toHaveAttribute('srcset', '/assets/liewcf-profile.webp');
+	await expect(page.locator('source[type="image/avif"]')).toHaveAttribute('srcset', await publishedAsset('/assets/liewcf-profile.avif'));
+	await expect(page.locator('source[type="image/webp"]')).toHaveAttribute('srcset', await publishedAsset('/assets/liewcf-profile.webp'));
 
 	const profileLinks = page.getByRole('navigation', { name: 'Profile links' });
 	await expect(profileLinks.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact/');
@@ -946,7 +952,7 @@ test('footer links to the contact page', async ({ page }) => {
 test('favicon is available from the conventional root path', async ({ page, request }) => {
 	await page.goto('/');
 
-	await expect(page.locator('link[rel="icon"][sizes="any"]')).toHaveAttribute('href', '/favicon.ico');
+	await expect(page.locator('link[rel="icon"][sizes="any"]')).toHaveAttribute('href', await publishedAsset('/favicon.ico'));
 
 	const response = await request.get('/favicon.ico');
 	expect(response.status()).toBe(200);

@@ -23,6 +23,8 @@ related:
 
 ## 2026-12-27
 
+- Extended the build hook, fixtures and browser assertions for media, icons, social images, responsive sources and CSS dependencies. The responsive preload fixture failed before the fix. A font change propagated through nested stylesheets without changing an unrelated image URL. Astro checks, seven Worker tests and 49 browser tests passed.
+
 - Replaced manual assetUrl calls with automatic HTML asset versioning at build time. The new static demo fixture failed before the change and passed afterward. All seven Worker and 48 browser tests passed unchanged. Verified all six existing asset URLs stayed stable and edits to fixture CSS and module JavaScript changed only the corresponding versions.
 - Added content versions to all six local CSS and JavaScript URLs, including the First Light shell now rendered by Astro. Verified the new check failed on unversioned HTML, then seven Worker and 48 browser tests passed. Two temporary rebuilds confirmed that only edited files changed versions.
 - Fixed the First Light transition locally on the Project and Update. The live 760 px poster shrank to a 571 px canvas. Both now use the same 760 × 427.5 px opening shot locally. The poster stays visible while the frame renders. Verified the sizing regression failed before the fix, inspected desktop and mobile, and passed seven Worker and 47 browser tests.

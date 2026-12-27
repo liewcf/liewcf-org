@@ -22,6 +22,8 @@ related:
 
 ## 2026-12-27
 
+- Include images, fonts and media in content versioning because browsers can reuse these files for 31 days. Process stylesheet dependencies first so a changed font or background also refreshes its stylesheet. Keep stable public paths usable and leave runtime GLB requests alone because the model responses require revalidation.
+
 - Apply content versions once in the Astro build hook so new static HTML and hardcoded links get the same cache protection as existing pages. Use parse5 source locations to change URL attributes without rewriting unrelated HTML or inline code.
 
 - Version local CSS and JavaScript URLs with the first 16 hex digits of each file’s SHA-256 digest. A returning browser reused a 31-day cached stylesheet with no player rules even after a normal reload. Content versions preserve caching for unchanged files and keep the original public paths available.
