@@ -95,6 +95,11 @@ const featuredProjects = [
 const catalogProjects = [
 	...featuredProjects,
 	{
+		slug: 'agent-skills',
+		title: 'Agent Skills',
+		summary: 'A collection of skills for Codex and other coding assistants. Review a plan, check a GitHub project or find out why your code is slow.',
+	},
+	{
 		slug: 'auto-tomato',
 		title: 'Auto-Tomato',
 		summary: 'A native macOS menu-bar Pomodoro timer that follows keyboard and mouse activity, counting focused work as active time and breaks as wall-clock time.',
@@ -125,6 +130,11 @@ const catalogProjects = [
 		summary: 'Share a WordPress draft for review. Anyone with the link can read it without an account. You can choose when the link expires or disable it.',
 	},
 	{
+		slug: 'rate-photos',
+		title: 'Rate Photos',
+		summary: 'Ask Codex to shortlist photos for a specific occasion or rate an album in Apple Photos on your Mac.',
+	},
+	{
 		slug: 'verified-person-research',
 		title: 'Verified Person Research',
 		summary: 'A Codex skill that produces cited, evidence-bounded professional background research without inventing missing facts.',
@@ -133,11 +143,33 @@ const catalogProjects = [
 
 const sourcedUpdates = [
 	{
+		slug: 'agent-skills-repo-booster-optimize-code',
+		title: 'Agent Skills adds GitHub Repo Booster and Code Optimisation',
+		project: 'agent-skills',
+		date: 'December 30, 2026',
+		source: 'https://github.com/liewcf/agent-skills/commit/18d37c17ea55c0617c43b5b5fb3e7d1d0cb9593c',
+	},
+	{
+		slug: 'rate-photos-shortlist',
+		title: 'Rate Photos can shortlist your holiday shots',
+		project: 'rate-photos',
+		date: 'December 28, 2026',
+		source: 'https://github.com/liewcf/rate-photos/commit/4fd2e374a61e2e080d054f7a8d4be8cf9ad210ad',
+	},
+	{
 		slug: 'simready-glb-tools-first-light',
 		title: 'First Light, a Three.js demo with SimReady GLB Tools',
 		project: 'simready-glb-tools',
 		date: 'December 27, 2026',
-		source: 'https://github.com/liewcf/simready-glb-tools/blob/73e821dc818744270e7765df4ee04c4d795bd7bd/README.md#run-the-threejs-demo',
+		source: 'https://github.com/liewcf/simready-glb-tools/releases/tag/v1.0.0',
+		download: 'https://github.com/liewcf/simready-glb-tools/releases/download/v1.0.0/First-Light.html',
+	},
+	{
+		slug: 'malaysia-persona-1-0-0',
+		title: 'Try Malaysia Personas v1.0.0 in your browser',
+		project: 'malaysia-persona',
+		date: 'December 27, 2026',
+		source: 'https://github.com/liewcf/malaysia-persona/releases/tag/v1.0.0',
 	},
 	{
 		slug: 'malaysia-persona-page-comparison',
@@ -172,14 +204,16 @@ const sourcedUpdates = [
 		title: 'EnjinMel SMTP 0.2.7 fixes unintended recipients and email logging',
 		project: 'enjinmel-smtp',
 		date: 'December 12, 2026',
-		source: 'https://github.com/liewcf/enjinmel-smtp/commit/2a19c4b36782e6b680f2ecf7eb7d1acb4b735f94',
+		source: 'https://github.com/liewcf/enjinmel-smtp/releases/tag/v0.2.7',
+		download: 'https://github.com/liewcf/enjinmel-smtp/releases/download/v0.2.7/enjinmel-smtp.0.2.7.zip',
 	},
 	{
 		slug: 'public-draft-share-1-0-3',
 		title: 'Public Draft Share 1.0.3 checks when preview links expire',
 		project: 'public-draft-share',
 		date: 'December 12, 2026',
-		source: 'https://github.com/liewcf/public-draft-share/commit/3d79056893763e30fb8ab497b515f4b4d773a228',
+		source: 'https://github.com/liewcf/public-draft-share/releases/tag/v1.0.3',
+		download: 'https://github.com/liewcf/public-draft-share/releases/download/v1.0.3/public-draft-share-1.0.3.zip',
 	},
 	{
 		slug: 'verified-person-research-0-2',
@@ -415,6 +449,11 @@ test('representative page types remain keyboard-usable and readable without hori
 		['/projects/', true],
 		...catalogProjects.map(({ slug }) => [`/projects/${slug}/`, true] as const),
 		['/updates/', true],
+		['/updates/agent-skills-repo-booster-optimize-code/', true],
+		['/updates/rate-photos-shortlist/', true],
+		['/updates/malaysia-persona-1-0-0/', true],
+		['/updates/simready-glb-tools-first-light/', true],
+		['/updates/enjinmel-smtp-0-2-7/', true],
 		['/updates/frens-window-resizer-1-0-2/', true],
 		['/updates/imagezoom-0-2-0/', true],
 		['/updates/imagezoom-0-1-6/', true],
@@ -522,7 +561,8 @@ test('project catalog lists published projects in order with accessible filterin
 	await expect(cards.filter({ hasText: 'Image Zoom' })).toBeVisible();
 
 	await filters.getByRole('button', { name: 'Developer Tool' }).click();
-	await expect(status).toHaveText('5 projects in Developer Tool');
+	await expect(status).toHaveText('6 projects in Developer Tool');
+	await expect(cards.filter({ hasText: 'Agent Skills' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'SimReady GLB Tools' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Hydrogen Review' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Malaysia Persona' })).toBeVisible();
@@ -530,7 +570,8 @@ test('project catalog lists published projects in order with accessible filterin
 	await expect(cards.filter({ hasText: 'Verified Person Research' })).toBeVisible();
 
 	await filters.getByRole('button', { name: 'macOS' }).click();
-	await expect(status).toHaveText('3 projects in macOS');
+	await expect(status).toHaveText('4 projects in macOS');
+	await expect(cards.filter({ hasText: 'Rate Photos' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Auto-Tomato' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'MovieMode' })).toBeVisible();
 	await expect(cards.filter({ hasText: 'Rewrite Text' })).toBeVisible();
@@ -647,6 +688,12 @@ test('Updates index publishes factual Project-linked entries in reverse chronolo
 		await page.goto(`/updates/${slug}/`);
 		await expect(page.getByRole('link', { name: projectTitle, exact: true })).toHaveAttribute('href', `/projects/${project}/`);
 		await expect(page.locator('.update-content')).not.toBeEmpty();
+		if (slug === 'malaysia-persona-1-0-0') {
+			await expect(page.getByRole('link', { name: 'Try the Malaysia Personas demo' })).toHaveAttribute('href', 'https://liewcf.github.io/malaysia-persona/');
+		}
+		if (slug === 'enjinmel-smtp-0-2-7') {
+			await expect(page.locator('.update-entry')).not.toContainText(/release candidate/i);
+		}
 		if (slug === 'frens-window-resizer-1-0-2') {
 			await expect(page.locator('.update-content').getByRole('link', { name: 'Chrome Web Store' })).toHaveAttribute('href', resizerStoreUrl);
 		}
@@ -660,6 +707,9 @@ test('Updates index publishes factual Project-linked entries in reverse chronolo
 		}
 		const update = sourcedUpdates.find((entry) => entry.slug === slug);
 		if (update) {
+			if (update.download) {
+				await expect(page.getByRole('link', { name: /^Download / })).toHaveAttribute('href', update.download);
+			}
 			const sources = page.locator('.update-content a');
 			expect(await sources.count()).toBeGreaterThan(0);
 			const sourceUrls = await sources.evaluateAll((links) => links.map((link) => link.getAttribute('href')));

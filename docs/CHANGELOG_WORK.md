@@ -4,7 +4,7 @@ description: Dated notes on changed files, deliverables, tooling, checks, and ve
 doc_type: work_log
 status: active
 created: 2026-07-19
-updated: 2026-12-27
+updated: 2026-12-31
 tags:
   - project-memory
   - changelog
@@ -20,6 +20,12 @@ related:
 ---
 
 # Work Changelog
+
+## 2026-12-31
+
+- Added Updates for Agent Skills, Rate Photos and Malaysia Personas v1.0.0. Added Agent Skills and Rate Photos to the catalog without changing the six featured Projects. The local production build contains 15 Projects and 25 Updates.
+- Added release notes and direct downloads to First Light, Public Draft Share 1.0.3 and EnjinMel SMTP 0.2.7. Kept their original dates and URLs. Verified all three downloads against GitHub’s SHA-256 checksums and checked the Malaysia Personas sample filters.
+- The new catalog and Update expectations failed on the original build. On Node 22.24.0, `npm run check` passed all seven Worker tests, Astro diagnostics, Update fixtures, the build and 49 browser tests. Inspected all six Updates and both new Projects at 390 px and 1440 px locally. No deployment.
 
 ## 2026-12-27
 

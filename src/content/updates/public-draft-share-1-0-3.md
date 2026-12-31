@@ -12,6 +12,10 @@ If you choose **Disable** and WordPress can’t confirm that it removed the link
 
 You can now share posts with custom editorial statuses. Only people with permission to share a post can see its preview link and sharing controls in the editor.
 
-If you switch back to 1.0.2, links you created in 1.0.3 stop working. Restore 1.0.3 to use them again if they’re still valid.
+## Updating the plugin
 
-[See the 1.0.3 changes on GitHub](https://github.com/liewcf/public-draft-share/commit/3d79056893763e30fb8ab497b515f4b4d773a228)
+I released [Public Draft Share 1.0.3 on GitHub](https://github.com/liewcf/public-draft-share/releases/tag/v1.0.3) on December 29, 2026. **Don’t uninstall the plugin first.** That removes your saved links.
+
+[Download the plugin ZIP](https://github.com/liewcf/public-draft-share/releases/download/v1.0.3/public-draft-share-1.0.3.zip) and upload it in WordPress to replace the installed version. Your existing links keep their expiry dates.
+
+If you switch back to 1.0.2, links you created in 1.0.3 stop working. Restore 1.0.3 to use them again if they’re still valid.
